@@ -22,10 +22,86 @@
   "name": "Pocket Crew",
   "operatingSystem": "iOS 17.0 or later",
   "applicationCategory": "HealthApplication",
-  "description": "Offline trail and ultramarathon pace calculator and race planner: aid station ETAs, cutoffs, fuel plan, watch export, race-day live screen.",
+  "description": "Free offline trail and ultramarathon race planner for iPhone: aid station ETAs, clock-time cutoffs, trail pace calculator, fuel plan, watch export for Garmin, COROS and Suunto, and a race-day live screen. Every feature free, no account.",
+  "alternateName": "Trail Race Planner—Pocket Crew",
+  "inLanguage": ["en","fr","es","it","de","nl"],
+  "featureList": "GPX import; aid station ETA and clock-time cutoffs; trail pace calculator (grade, altitude, fatigue, night, heat); fuel plan; race-day live screen with Live Activity; crew link; GPX export to Garmin, COROS and Suunto; training run recording",
+  "isAccessibleForFree": true,
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
   "url": "https://apps.apple.com/app/id6757974111",
   "author": {"@type": "Person", "name": "Tom Graulus"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is Pocket Crew free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Every feature is free: race plans, trail pacing, fuel plans, the race-day screen, training runs and watch export. There is no subscription, no race limit and no ads. The only purchase is an optional one-time tip called Buy Me a Gel."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a free alternative to Strava, UltraPlanRun or Garmin for planning an ultra?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pocket Crew is one. It plans every aid station of a trail race or ultramarathon on an iPhone for free: arrival time, clock-time cutoff, buffer and fuel per leg. Strava's route tools need a subscription, Garmin's and COROS's planners need their own watches, and UltraPlanRun is free for one race. See the full comparison, including where those apps are stronger."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Pocket Crew work without phone signal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Plans, pacing, fuel and the race-day screen work with no signal: your route line, aid stations, ETAs and cutoffs are always there. The map background and drawing a new route in the Route Builder need a connection."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use it with a Garmin, COROS or Suunto watch?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Export the paced course as a GPX with every aid station named by its arrival time, then load it on your watch. You don't need a watch at all to use the app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does it estimate my pace on trails?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It starts from your flat pace or goal time and adjusts every leg for grade with a Minetti-style model calibrated against ultraPacer, plus altitude above 1,200 m, late-race fatigue, night running and heat. Cutoffs are compared as clock times so you see the buffer at each station."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Pocket Crew on Android?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No, Pocket Crew is iPhone only (iOS 17 or later). Your crew doesn't need the app: the crew link opens your plan in any browser."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it need an account or collect my data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No account and no data collection. Plans and runs stay on your iPhone, or in your own iCloud if you turn sync on."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which languages is it in?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "English, French, Spanish, Italian, German and Dutch."
+   }
+  }
+ ]
 }
 </script>
 <style>
@@ -75,6 +151,10 @@ section h2{font-size:2rem;font-weight:600;text-transform:uppercase;letter-spacin
 .guide ol{max-width:68ch;color:var(--ink-2);padding-left:20px}
 .guide li{margin:8px 0}
 .privacy{background:var(--surface);border-radius:12px;padding:20px 22px;max-width:68ch}
+.what{max-width:68ch;color:var(--ink-2);margin:0 0 36px}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0;max-width:72ch}
+.faq summary{cursor:pointer;font-weight:600;font-size:1.05rem}
+.faq details p{color:var(--ink-2);margin:8px 0 0}
 footer{padding-top:28px;color:var(--muted);font-size:.9rem;display:flex;gap:18px;flex-wrap:wrap}
 @media (max-width:760px){
   .hero{grid-template-columns:1fr;gap:28px;padding-top:12px}
@@ -97,7 +177,7 @@ footer{padding-top:28px;color:var(--muted);font-size:.9rem;display:flex;gap:18px
     <p class="lede">Import the course GPX, set one goal time, and Pocket Crew's trail pace calculator turns it into a plan you can run — then shows you only what's next on race day. Works with no signal.</p>
     <div class="cta">
       <a class="btn" href="https://apps.apple.com/app/id6757974111"> Download free</a>
-      <small>iOS 17+ · No account · No data collected · English, Français, Español, Italiano, Deutsch, Nederlands</small>
+      <small>Free, every feature · <a href="compare/">How it compares</a><br>iOS 17+ · No account · No data collected · English, Français, Español, Italiano, Deutsch, Nederlands</small>
     </div>
   </div>
   <div class="plan" aria-label="Example race plan">
@@ -115,6 +195,8 @@ footer{padding-top:28px;color:var(--muted);font-size:.9rem;display:flex;gap:18px
     <div class="row"><span><span class="name">Finish</span><span class="meta">43.0 km</span></span><span><span class="eta">10:59</span><span class="buf" style="color:var(--coral)">goal 11:00</span></span></div>
   </div>
 </div>
+
+<p class="what"><strong>Pocket Crew is a free iPhone app for trail runners and ultramarathoners.</strong> It turns a race GPX into a plan with an arrival time, clock-time cutoff and fuel for every aid station, and runs the race with you offline. No subscription, no account, no watch required. It's a free alternative to paid race planners and to the route tools in Strava, Garmin and COROS: <a href="compare/">see the comparison</a>.</p>
 
 <section>
   <h2>Built for the distance</h2>
@@ -154,6 +236,18 @@ footer{padding-top:28px;color:var(--muted);font-size:.9rem;display:flex;gap:18px
   <p><a class="btn" href="https://apps.apple.com/app/id6757974111">Do this in 30 seconds with Pocket Crew</a></p>
 </section>
 
+<section class="faq" id="faq">
+  <h2>Questions</h2>
+  <details><summary>Is Pocket Crew free?</summary><p>Yes. Every feature is free: race plans, trail pacing, fuel plans, the race-day screen, training runs and watch export. There is no subscription, no race limit and no ads. The only purchase is an optional one-time tip called Buy Me a Gel.</p></details>
+  <details><summary>Is there a free alternative to Strava, UltraPlanRun or Garmin for planning an ultra?</summary><p>Pocket Crew is one. It plans every aid station of a trail race or ultramarathon on an iPhone for free: arrival time, clock-time cutoff, buffer and fuel per leg. Strava&#x27;s route tools need a subscription, Garmin&#x27;s and COROS&#x27;s planners need their own watches, and UltraPlanRun is free for one race. See the full comparison, including where those apps are stronger. <a href="compare/">Read the comparison</a>.</p></details>
+  <details><summary>Does Pocket Crew work without phone signal?</summary><p>Yes. Plans, pacing, fuel and the race-day screen work with no signal: your route line, aid stations, ETAs and cutoffs are always there. The map background and drawing a new route in the Route Builder need a connection.</p></details>
+  <details><summary>Can I use it with a Garmin, COROS or Suunto watch?</summary><p>Yes. Export the paced course as a GPX with every aid station named by its arrival time, then load it on your watch. You don&#x27;t need a watch at all to use the app.</p></details>
+  <details><summary>How does it estimate my pace on trails?</summary><p>It starts from your flat pace or goal time and adjusts every leg for grade with a Minetti-style model calibrated against ultraPacer, plus altitude above 1,200 m, late-race fatigue, night running and heat. Cutoffs are compared as clock times so you see the buffer at each station.</p></details>
+  <details><summary>Is Pocket Crew on Android?</summary><p>No, Pocket Crew is iPhone only (iOS 17 or later). Your crew doesn&#x27;t need the app: the crew link opens your plan in any browser.</p></details>
+  <details><summary>Does it need an account or collect my data?</summary><p>No account and no data collection. Plans and runs stay on your iPhone, or in your own iCloud if you turn sync on.</p></details>
+  <details><summary>Which languages is it in?</summary><p>English, French, Spanish, Italian, German and Dutch.</p></details>
+</section>
+
 <section>
   <h2 id="privacy">Privacy</h2>
   <div class="privacy">
@@ -167,6 +261,8 @@ footer{padding-top:28px;color:var(--muted);font-size:.9rem;display:flex;gap:18px
   <a href="https://apps.apple.com/app/id6757974111">App Store</a>
   <a href="mailto:gentlepace.app@gmail.com">Contact</a>
   <a href="#cutoffs">Cutoff guide</a>
+  <a href="#faq">Questions</a>
+  <a href="compare/">Compare apps</a>
 </footer>
 </div>
 </body>
