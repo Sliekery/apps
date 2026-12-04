@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Gift Dice Game: Rules and Free Online Die</title>
+<meta name="description" content="How to play the Christmas gift dice game (white elephant with dice, pakkeleg): roll a six to take a gift, then steal until the timer rings. Free online die and timer, nothing to install.">
+<link rel="canonical" href="https://sliekery.github.io/apps/dicemas/play/">
+<link rel="alternate" hreflang="en" href="https://sliekery.github.io/apps/dicemas/play/">
+<link rel="alternate" hreflang="da" href="https://sliekery.github.io/apps/dicemas/play/da/">
+<link rel="alternate" hreflang="sv" href="https://sliekery.github.io/apps/dicemas/play/sv/">
+<link rel="alternate" hreflang="no" href="https://sliekery.github.io/apps/dicemas/play/no/">
+<link rel="alternate" hreflang="de" href="https://sliekery.github.io/apps/dicemas/play/de/">
+<link rel="alternate" hreflang="nl" href="https://sliekery.github.io/apps/dicemas/play/nl/">
+<link rel="alternate" hreflang="fi" href="https://sliekery.github.io/apps/dicemas/play/fi/">
+<link rel="alternate" hreflang="x-default" href="https://sliekery.github.io/apps/dicemas/play/">
+<meta property="og:title" content="Christmas Gift Dice Game: Rules and Free Online Die">
+<meta property="og:description" content="How to play the Christmas gift dice game (white elephant with dice, pakkeleg): roll a six to take a gift, then steal until the timer rings. Free online die and timer, nothing to install.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sliekery.github.io/apps/dicemas/play/">
+<meta name="apple-itunes-app" content="app-id=6834753010">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "The Christmas gift dice game", "url": "https://sliekery.github.io/apps/dicemas/play/", "inLanguage": "en", "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "How to play the Christmas gift dice game (white elephant with dice, pakkeleg): roll a six to take a gift, then steal until the timer rings. Free online die and timer, nothing to install.", "isPartOf": {"@type": "SoftwareApplication", "name": "Dicemas", "operatingSystem": "iOS", "url": "https://apps.apple.com/app/id6834753010"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many gifts should everyone bring?", "acceptedAnswer": {"@type": "Answer", "text": "One small gift each works. With fewer than six players, two or three each keeps round 2 lively, because there is more to steal."}}, {"@type": "Question", "name": "How long should round 2 last?", "acceptedAnswer": {"@type": "Answer", "text": "Five to fifteen minutes suits most tables. More players and more gifts need longer. Agree on it before you start."}}, {"@type": "Question", "name": "What if the six never comes?", "acceptedAnswer": {"@type": "Answer", "text": "Pass the die on straight away and keep it fast. With a big group, send two or three dice round at the same time."}}]}]}</script>
+<style>
+:root{--paper:#F4ECDF;--card:#FFFAF2;--ink:#2E241F;--soft:#6E5F53;--cran:#9B2A31;--pine:#2F5A45;--brass:#B8833A;--line:#E2D6C4;--table:#5E1A21;--tableDeep:#3A0F14;--candle:#EBC584;--ivory:#FBF5EA}
+@media (prefers-color-scheme: dark){:root{--paper:#1B1612;--card:#27201B;--ink:#F2E8D9;--soft:#B4A593;--cran:#D8676C;--pine:#82B095;--brass:#E2B86E;--line:#3A3029}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 "Source Sans 3",-apple-system,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2{font-family:Fraunces,"New York",Georgia,serif;line-height:1.08;margin:0;letter-spacing:-.01em;text-wrap:balance}
+a{color:var(--pine)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.35rem;color:var(--cran);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font:600 1rem "Source Sans 3",sans-serif;cursor:pointer;text-decoration:none;background:var(--cran);color:#FFF8EE}
+.btn.light{background:var(--ivory);color:var(--tableDeep)}.btn.ghost{background:transparent;color:var(--ivory);border:1px solid rgba(251,245,234,.45)}
+.btn.small{padding:8px 14px;font-size:.92rem}
+header h1{font-size:clamp(2.1rem,5vw,3.1rem);max-width:20ch;color:var(--cran)}
+header p{max-width:64ch;color:var(--ink);margin:12px 0 6px}.names{color:var(--soft);font-size:.95rem;margin:0 0 22px}
+/* the table */
+.table{background:radial-gradient(120% 90% at 50% 20%,var(--table),var(--tableDeep));color:var(--ivory);border-radius:22px;padding:22px clamp(16px,4vw,34px) 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center;box-shadow:inset 0 0 0 6px rgba(235,197,132,.18)}
+.table h2{font-size:1.15rem;color:var(--candle);font-weight:600;margin-bottom:6px}
+.diebox{display:flex;flex-direction:column;align-items:center;gap:12px}
+#die{width:min(220px,52vw);aspect-ratio:1;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#die svg{width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));transition:transform .12s}
+#die.rolling svg{transform:rotate(14deg) scale(.95)}
+#msg{font-family:Fraunces,Georgia,serif;font-size:1.5rem;font-weight:600;text-align:center;min-height:2.2em;color:var(--ivory)}
+#msg.six{color:var(--candle)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.count{font-family:Fraunces,Georgia,serif;font-size:3.2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--candle)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.step{display:inline-flex;align-items:center;border:1px solid rgba(251,245,234,.4);border-radius:999px;overflow:hidden}
+.step button{background:none;border:0;color:var(--ivory);font-size:1.3rem;width:42px;height:40px;cursor:pointer}
+.step span{min-width:64px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.small{font-size:.9rem;color:rgba(251,245,234,.75)}
+[hidden]{display:none!important}
+section{padding:30px 0 0}section h2{font-size:1.7rem;margin-bottom:10px}
+ol.rules{padding-left:1.2em;max-width:70ch}ol.rules li{margin-bottom:10px}
+.app{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:center}
+.app ul{margin:8px 0 0;padding-left:1.1em}.app li{margin-bottom:6px}
+details{border-bottom:1px solid var(--line);padding:10px 0;max-width:72ch}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--soft)}
+footer{padding:30px 0 40px;color:var(--soft);font-size:.92rem;display:flex;gap:16px;flex-wrap:wrap}
+.langs{font-size:.92rem;color:var(--soft)}.langs a,.langs strong{margin-right:10px}
+@media (max-width:720px){.table,.app{grid-template-columns:1fr}.panel{align-items:center;text-align:center}.row{justify-content:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="brand" href="../">Dicemas</a><a class="btn small" href="https://apps.apple.com/app/id6834753010">iPhone</a></nav>
+<header>
+<h1>The Christmas gift dice game</h1>
+<p>Everyone brings a wrapped gift. Roll a six and you take one from the pile; once the pile is empty, a six lets you steal from anyone until the bell rings. Below are the rules and a free die and timer that run in your browser.</p>
+<p class="names">Also known as the white elephant dice game, pakkeleg (Denmark), pakkelek (Norway), julklappsspel (Sweden), Würfelwichteln (Germany) and pakettipeli (Finland).</p>
+</header>
+
+<div class="table" aria-label="Play here">
+  <div class="diebox">
+    <button id="die" type="button" aria-label=""><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="18" fill="#FBF5EA" stroke="#EADFCC" stroke-width="2"/><g id="pips" fill="#9B2A31"></g></svg></button>
+    <div id="msg" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+    <div id="r1">
+      <h2 id="r1h"></h2>
+      <div class="count" id="pile"></div>
+      <div class="small" id="pileLabel"></div>
+      <div class="row" style="margin-top:12px">
+        <span class="step"><button type="button" id="minus" aria-label="−">−</button><span id="pileN"></span><button type="button" id="plus" aria-label="+">+</button></span>
+        <button class="btn light small" type="button" id="taken"></button>
+        <button class="btn ghost small" type="button" id="undo"></button>
+      </div>
+    </div>
+    <div id="r2" hidden>
+      <h2 id="r2h"></h2>
+      <div class="count" id="clock">10:00</div>
+      <div class="row" style="margin-top:12px">
+        <span class="step" id="minStep"><button type="button" id="mMinus" aria-label="−">−</button><span id="mins"></span><button type="button" id="mPlus" aria-label="+">+</button></span>
+        <button class="btn light small" type="button" id="go"></button>
+      </div>
+    </div>
+    <div class="row"><button class="btn small" type="button" id="toR2" hidden></button><button class="btn ghost small" type="button" id="again" hidden></button></div>
+    <div class="small">Free, runs in your browser, nothing to sign up for. Sound on for the bell.</div>
+  </div>
+</div>
+
+<section><h2>How to play</h2><ol class="rules"><li><strong>Round 1.</strong> Everyone brings one or more small wrapped gifts. Take turns rolling. Roll a six and you take a gift from the pile.</li><li><strong>Round 2.</strong> When the pile is empty, start the timer. Keep rolling: now a six lets you take a gift from anyone. Play fast, and pass the dice on straight away.</li><li><strong>Time&#x27;s up.</strong> When the bell rings, hands off. Everyone unwraps the gifts they&#x27;re holding.</li></ol></section>
+
+<div class="app">
+  <div><h2 style="font-size:1.4rem">More in the Dicemas app</h2><p style="margin:.4em 0 0">Free on iPhone. Shake the phone to roll, and Dicemas Pro (one-time purchase) adds:</p><ul><li><strong>Hidden timer:</strong> Nobody knows when the bell rings, so nobody can wait for the last second.</li><li><strong>Surprises:</strong> Every few minutes in round 2 the game interrupts with an order for the whole table, like passing every gift to the left.</li><li><strong>Three more rule sets:</strong> Every number counts, Left and right, Total chaos</li><li><strong>Your own house rules:</strong> Choose what each number does in both rounds and save them for next year.</li></ul></div>
+  <div><a class="btn" href="https://apps.apple.com/app/id6834753010">Get Dicemas on the App Store</a></div>
+</div>
+
+<section><h2>Questions</h2><details><summary>How many gifts should everyone bring?</summary><p>One small gift each works. With fewer than six players, two or three each keeps round 2 lively, because there is more to steal.</p></details><details><summary>How long should round 2 last?</summary><p>Five to fifteen minutes suits most tables. More players and more gifts need longer. Agree on it before you start.</p></details><details><summary>What if the six never comes?</summary><p>Pass the die on straight away and keep it fast. With a big group, send two or three dice round at the same time.</p></details></section>
+<footer><span class="langs">Language: <strong>English</strong> <a href="https://sliekery.github.io/apps/dicemas/play/da/" hreflang="da">Dansk</a> <a href="https://sliekery.github.io/apps/dicemas/play/sv/" hreflang="sv">Svenska</a> <a href="https://sliekery.github.io/apps/dicemas/play/no/" hreflang="no">Norsk</a> <a href="https://sliekery.github.io/apps/dicemas/play/de/" hreflang="de">Deutsch</a> <a href="https://sliekery.github.io/apps/dicemas/play/nl/" hreflang="nl">Nederlands</a> <a href="https://sliekery.github.io/apps/dicemas/play/fi/" hreflang="fi">Suomi</a></span><span>© 2026 Tom Graulus</span><a href="../">Dicemas</a><a href="../privacy.html">Privacy</a></footer>
+</div>
+<script>
+(function(){
+const S={"Roll the die": "Roll the die", "Gift taken": "Gift taken", "Pass the die on": "Pass the die on", "Take a gift from the pile": "Take a gift from the pile", "Take a gift from anyone": "Take a gift from anyone", "The pile is empty!": "The pile is empty!", "Start round 2": "Start round 2", "Round 1: the pile": "Round 1: the pile", "Round 2: the clock": "Round 2: the clock", "%lld left in the pile": "%lld left in the pile", "%lld min": "%lld min", "Time's up!": "Time's up!", "Undo": "Undo", "Play again": "Play again", "Pause": "Pause", "Resume": "Resume", "Tap the die or shake the phone": "Tap the die or shake the phone", "Hands off. Unwrap the gifts you're holding. Merry Christmas!": "Hands off. Unwrap the gifts you're holding. Merry Christmas!", "Die shows %lld": "Die shows %lld"};
+const $=id=>document.getElementById(id), fmt=(s,n)=>s.replace("%lld",n);
+const P={1:[[50,50]],2:[[30,30],[70,70]],3:[[28,28],[50,50],[72,72]],4:[[30,30],[70,30],[30,70],[70,70]],5:[[28,28],[72,28],[50,50],[28,72],[72,72]],6:[[30,26],[70,26],[30,50],[70,50],[30,74],[70,74]]};
+function face(n){$("pips").innerHTML=P[n].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8.5"/>`).join("");$("die").setAttribute("aria-label",S["Roll the die"]+". "+fmt(S["Die shows %lld"],n));}
+let pile=12, round=1, mins=10, left=0, timer=null, history=[], rolling=false, ac=null;
+function render(){
+  $("pile").textContent=pile; $("pileN").textContent=pile; $("pileLabel").textContent=fmt(S["%lld left in the pile"],pile);
+  $("mins").textContent=fmt(S["%lld min"],mins);
+  $("r1").hidden=round!==1; $("r2").hidden=round!==2; $("toR2").hidden=!(round===1&&pile===0); $("again").hidden=round===1&&pile>0;
+  $("undo").disabled=!history.length;
+}
+function setPile(n){pile=Math.max(0,n); if(pile===0&&round===1){$("msg").textContent=S["The pile is empty!"];$("msg").className="six";} render();}
+function roll(){
+  if(rolling||round===3) return; rolling=true; $("die").classList.add("rolling"); let k=0;
+  const spin=setInterval(()=>{face(1+Math.floor(Math.random()*6)); if(++k>=8){clearInterval(spin); finish();}},55);
+  function finish(){
+    const n=1+Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*6); face(n); $("die").classList.remove("rolling"); rolling=false;
+    const m=$("msg");
+    if(n===6){ if(round===1&&pile>0){history.push(pile); m.textContent=S["Take a gift from the pile"]; m.className="six"; setPile(pile-1); if(pile===0) m.textContent=S["Take a gift from the pile"]+" "+S["The pile is empty!"];}
+               else { m.textContent=S["Take a gift from anyone"]; m.className="six"; } tone(880,.12); }
+    else { m.textContent=S["Pass the die on"]; m.className=""; tone(330,.05); }
+  }
+}
+function audio(){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==="suspended") ac.resume(); }catch(e){} return ac; }
+function tone(f,d){ const a=audio(); if(!a) return; const o=a.createOscillator(), g=a.createGain(); o.frequency.value=f; o.type="triangle"; g.gain.setValueAtTime(.08,a.currentTime); g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d); o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime+d); }
+function bells(){ const a=audio(); if(!a) return; for(let r=0;r<6;r++) [1,2.76,5.4].forEach((h,i)=>{ const t=a.currentTime+r*.32, o=a.createOscillator(), g=a.createGain(); o.frequency.value=(r%2?1320:1568)*h/ (i?1.6:1); g.gain.setValueAtTime(.12/(i+1),t); g.gain.exponentialRampToValueAtTime(.0001,t+1.2); o.connect(g).connect(a.destination); o.start(t); o.stop(t+1.3); }); }
+let wake=null; async function keepAwake(){ try{ wake=await navigator.wakeLock.request("screen"); }catch(e){} }
+function clock(){ const m=Math.floor(left/60), s=left%60; $("clock").textContent=m+":"+String(s).padStart(2,"0"); }
+function startTimer(){
+  audio(); keepAwake();
+  if(timer){ clearInterval(timer); timer=null; $("go").textContent=S["Resume"]; return; }
+  if(!left) left=mins*60; $("minStep").hidden=true; $("go").textContent=S["Pause"];
+  timer=setInterval(()=>{ left--; clock(); if(left<=0){ clearInterval(timer); timer=null; round=3; $("msg").textContent=S["Hands off. Unwrap the gifts you're holding. Merry Christmas!"]; $("msg").className="six"; $("clock").textContent=S["Time's up!"]; $("go").hidden=true; bells(); render(); $("r2").hidden=false; } },1000);
+}
+function reset(){ if(timer) clearInterval(timer); timer=null; round=1; pile=12; left=0; history=[]; $("go").hidden=false; $("go").textContent=S["Start round 2"]; $("minStep").hidden=false; $("msg").textContent=S["Tap the die or shake the phone"].split(/ (or|eller|oder|of|tai) /)[0]; $("msg").className=""; face(6); left=0; mins=10; clock2(); render(); }
+function clock2(){ $("clock").textContent=mins+":00"; }
+$("die").onclick=roll;
+$("minus").onclick=()=>setPile(pile-1); $("plus").onclick=()=>setPile(pile+1);
+$("taken").onclick=()=>{ if(pile>0){history.push(pile); setPile(pile-1);} };
+$("undo").onclick=()=>{ if(history.length){ setPile(history.pop()); $("msg").textContent=""; } };
+$("toR2").onclick=()=>{ round=2; $("msg").textContent=S["Round 2: the clock"]; $("msg").className=""; clock2(); render(); };
+$("mMinus").onclick=()=>{ mins=Math.max(1,mins-1); clock2(); render(); }; $("mPlus").onclick=()=>{ mins=Math.min(60,mins+1); clock2(); render(); };
+$("go").onclick=startTimer; $("again").onclick=reset;
+$("r1h").textContent=S["Round 1: the pile"]; $("r2h").textContent=S["Round 2: the clock"];
+$("taken").textContent=S["Gift taken"]; $("undo").textContent=S["Undo"]; $("toR2").textContent=S["Start round 2"]; $("again").textContent=S["Play again"];
+document.addEventListener("keydown",e=>{ if(e.code==="Space"&&e.target===document.body){ e.preventDefault(); roll(); } });
+reset();
+})();
+</script>
+</body>
+</html>
