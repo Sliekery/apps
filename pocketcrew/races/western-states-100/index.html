@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Western States 100 Pace Chart and Cutoffs for Any Goal Time</title>
+<meta name="description" content="Western States 100 aid station arrival times for any goal from 15 to 30 hours, scaled from the official WSER pace chart, with each station's leaving cutoff and your buffer. Free, no sign-up.">
+<link rel="canonical" href="https://sliekery.github.io/apps/pocketcrew/races/western-states-100/">
+<meta property="og:title" content="Western States 100 pace chart for any goal time">
+<meta property="og:description" content="Arrival time and cutoff buffer at all 21 aid stations, scaled from the official chart.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sliekery.github.io/apps/pocketcrew/races/western-states-100/">
+<meta name="apple-itunes-app" content="app-id=6757974111">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Western States 100 pace chart and cutoffs for any goal time",
+ "url":"https://sliekery.github.io/apps/pocketcrew/races/western-states-100/","dateModified":"2026-12-04",
+ "about":{"@type":"SportsEvent","name":"Western States 100-Mile Endurance Run","url":"https://www.wser.org/","location":{"@type":"Place","name":"Olympic Valley to Auburn, California"}},
+ "isBasedOn":"https://www.wser.org/course/aid-stations/",
+ "author":{"@type":"Person","name":"Tom Graulus"},
+ "mentions":{"@type":"SoftwareApplication","name":"Pocket Crew","operatingSystem":"iOS","url":"https://apps.apple.com/app/id6757974111","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}}
+</script>
+<style>
+:root{--bg:#FBF8F2;--surface:#F3EEE3;--ink:#1E1B16;--ink-2:#4A453C;--muted:#6F685D;--line:#DDD6C8;--gold:#E6A600;--gold-ink:#1E1B16;--green:#2D7A5A;--coral:#C8471B}
+@media (prefers-color-scheme: dark){:root{--bg:#171512;--surface:#211E19;--ink:#F2EDE3;--ink-2:#CFC7B8;--muted:#A39B8D;--line:#3A352D;--gold:#FFB800;--gold-ink:#171512;--green:#4AAF82;--coral:#FF7A4D}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",-apple-system,"Helvetica Neue",Arial,sans-serif;padding:0 max(5vw,16px) 64px}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+a{color:var(--green)}.wrap{max-width:1000px;margin:0 auto}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.3rem;text-decoration:none;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;background:var(--gold);color:var(--gold-ink);font-weight:600;text-decoration:none;padding:11px 18px;border-radius:999px}
+.btn.small{padding:8px 14px;font-size:.9rem}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+h1{font-size:2.6rem;max-width:24ch}header p{color:var(--ink-2);max-width:68ch}
+.facts{display:flex;flex-wrap:wrap;gap:24px;margin:16px 0 22px}.facts b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.8rem;line-height:1}.facts span{font-size:.85rem;color:var(--muted)}
+.ctrl{background:var(--surface);border-radius:14px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;position:sticky;top:0;z-index:2}
+.ctrl label{font-weight:600}.ctrl input[type=range]{flex:1;min-width:200px;accent-color:var(--gold)}
+.goal{font-family:"Barlow Condensed",sans-serif;font-size:2.2rem;font-weight:700;min-width:4.5ch;font-variant-numeric:tabular-nums}
+.sum{color:var(--ink-2);font-size:.95rem;flex-basis:100%}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:16px}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+thead th{background:var(--surface);font-size:.85rem;color:var(--ink-2)}tbody tr:last-child td{border-bottom:0}
+td.eta{font-family:"Barlow Condensed",sans-serif;font-size:1.2rem;font-weight:700}.ok{color:var(--green);font-weight:600}.risk{color:var(--coral);font-weight:700}
+td.crew{text-align:left;color:var(--ink-2);font-size:.88rem}tr.tight{background:color-mix(in srgb,var(--coral) 10%,transparent)}
+section{padding-top:30px}section h2{font-size:1.7rem;margin-bottom:8px}section p,section li{color:var(--ink-2);max-width:70ch}
+.cta{margin-top:26px;padding:18px 20px;border-radius:14px;background:var(--surface);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.cta p{margin:0;max-width:60ch;color:var(--ink-2)}
+.note{font-size:.88rem;color:var(--muted)}footer{padding-top:28px;color:var(--muted);font-size:.9rem;display:flex;gap:18px;flex-wrap:wrap}
+@media (max-width:700px){h1{font-size:2.1rem}}
+@media print{nav,.ctrl input,section,.cta,footer{display:none}body{background:#fff;color:#000}.ctrl{position:static}}
+</style>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="../../">POCKET CREW</a><a class="btn small" href="https://apps.apple.com/app/id6757974111">Get the app free</a></nav>
+<header>
+<h1>Western States 100 pace chart for any goal time</h1>
+<p>Pick a goal finish and see when you'd reach each of the 21 aid stations, the time you must leave by, and how much buffer that leaves. Splits are scaled from the race's own published pace chart, not guessed.</p>
+<div class="facts"><div><b>100.2 mi</b><span>161.3 km</span></div><div><b>+18,090 ft</b><span>5,514 m of climb</span></div><div><b>−22,970 ft</b><span>7,001 m of descent</span></div><div><b>30:00</b><span>Final cutoff, 5:00am start</span></div></div>
+</header>
+<div class="ctrl"><label for="g">Goal finish</label><input id="g" type="range" min="900" max="1800" step="15" value="1680"><span class="goal" id="gv"></span><span class="sum" id="sum"></span></div>
+<div class="tablewrap"><table><thead><tr><th>Aid station</th><th>Mile</th><th>km</th><th>You arrive</th><th>Leave by</th><th>Buffer</th><th>Crew access</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">* Default cutoff: the same as the next aid station's (WSER). Cutoffs are for <em>leaving</em> the station, so time spent there comes out of the buffer shown. Data from the <a href="https://www.wser.org/course/aid-stations/">official WSER aid station chart</a>, checked 4 December 2026. Confirm against the 2027 runner's guide before race day.</p>
+<p><a class="btn ghost" id="calc" href="../../calculator/">Adjust stops, fuel and fatigue in the calculator</a></p>
+<div class="cta"><p><strong>Carry this plan on race day.</strong> Pocket Crew shows only the next station, your buffer and what to eat, with no signal in the canyons. Free on iPhone, no account.</p><a class="btn" href="https://apps.apple.com/app/id6757974111">Get Pocket Crew</a></div>
+<section><h2>How these times are worked out</h2>
+<p>The official chart lists split times for a course-record run (men's, 14:09), a 24-hour run and a 30-hour run. For your goal, each station's elapsed time is interpolated between the two neighbouring columns: between course-record and 24-hour pace for goals under 24 hours, between 24- and 30-hour pace above. That keeps the race's real shape, including the slow high country early, the canyons, and the river crossing at Rucky Chucky. WSER itself warns the splits "may vary significantly due to temperature and humidity conditions in the canyons".</p>
+<p>The organisers are clear that cutoffs are not a pacing guide: they are generous early, and "if you're close to the cut-offs you're in trouble". Run the official 30-hour splits and you have about an hour at most stations, 22 minutes at Robie Point and none at the finish, so a slow day early on leaves almost nothing to spend.</p>
+<p>Planning another race? Use the <a href="../../calculator/">free pace and cutoff calculator</a> with its GPX, or see <a href="../../compare/">how Pocket Crew compares with other planners</a>.</p></section>
+<footer><span>© 2026 Tom Graulus · not affiliated with the Western States Endurance Run</span><a href="../../">Pocket Crew</a><a href="../../calculator/">Calculator</a><a href="../../compare/">Compare apps</a></footer>
+</div>
+<script>
+(function(){
+const D=[{"n": "Olympic Valley (start)", "mi": 0, "cr": 0, "h24": 0, "h30": 0, "cut": null, "cutTxt": "", "crew": "Yes"}, {"n": "Lyon Ridge", "mi": 10.0, "cr": 99, "h24": 130, "h30": 160, "cut": null, "cutTxt": "", "crew": ""}, {"n": "Red Star Ridge", "mi": 15.7, "cr": 148, "h24": 200, "h30": 250, "cut": null, "cutTxt": "", "crew": ""}, {"n": "Duncan Canyon", "mi": 24.0, "cr": 211, "h24": 300, "h30": 375, "cut": 450, "cutTxt": "12:30pm", "crew": "Yes (1 vehicle)"}, {"n": "Robinson Flat", "mi": 30.0, "cr": 266, "h24": 390, "h30": 490, "cut": 550, "cutTxt": "2:10pm", "crew": "Yes (shuttle)"}, {"n": "Miller's Defeat", "mi": 35.0, "cr": 295, "h24": 445, "h30": 555, "cut": 665, "cutTxt": "4:05pm*", "crew": ""}, {"n": "Dusty Corners", "mi": 38.7, "cr": 318, "h24": 490, "h30": 605, "cut": 665, "cutTxt": "4:05pm", "crew": "Yes (1 vehicle)"}, {"n": "Last Chance", "mi": 43.6, "cr": 355, "h24": 545, "h30": 680, "cut": 745, "cutTxt": "5:25pm", "crew": ""}, {"n": "Devil's Thumb", "mi": 48.0, "cr": 402, "h24": 630, "h30": 785, "cut": 850, "cutTxt": "7:10pm", "crew": ""}, {"n": "El Dorado Creek", "mi": 53.2, "cr": 436, "h24": 700, "h30": 870, "cut": 940, "cutTxt": "8:40pm", "crew": ""}, {"n": "Michigan Bluff", "mi": 56.0, "cr": 470, "h24": 760, "h30": 950, "cut": 1015, "cutTxt": "9:55pm", "crew": "Yes (shuttle)"}, {"n": "Foresthill", "mi": 62.0, "cr": 521, "h24": 855, "h30": 1065, "cut": 1125, "cutTxt": "11:45pm", "crew": "Yes"}, {"n": "Dardanelles (Cal-1)", "mi": 65.6, "cr": 550, "h24": 900, "h30": 1140, "cut": 1300, "cutTxt": "2:40am*", "crew": ""}, {"n": "Peachstone (Cal-2)", "mi": 70.5, "cr": 589, "h24": 980, "h30": 1240, "cut": 1300, "cutTxt": "2:40am", "crew": ""}, {"n": "Ford's Bar (Cal-3)", "mi": 73.2, "cr": 612, "h24": 1020, "h30": 1295, "cut": 1440, "cutTxt": "5:00am*", "crew": ""}, {"n": "Rucky Chucky", "mi": 77.8, "cr": 646, "h24": 1090, "h30": 1380, "cut": 1440, "cutTxt": "5:00am", "crew": "Yes (near side, shuttle)"}, {"n": "Green Gate", "mi": 79.6, "cr": 668, "h24": 1125, "h30": 1435, "cut": 1490, "cutTxt": "5:50am", "crew": "Yes (on foot)"}, {"n": "Auburn Lake Trails", "mi": 84.9, "cr": 716, "h24": 1205, "h30": 1525, "cut": 1575, "cutTxt": "7:15am", "crew": ""}, {"n": "Quarry Rd", "mi": 90.5, "cr": 762, "h24": 1285, "h30": 1620, "cut": 1660, "cutTxt": "8:40am", "crew": ""}, {"n": "Pointed Rocks", "mi": 94.2, "cr": 799, "h24": 1350, "h30": 1695, "cut": 1720, "cutTxt": "9:40am", "crew": "Yes (on foot)"}, {"n": "Robie Point", "mi": 98.9, "cr": 838, "h24": 1420, "h30": 1778, "cut": 1800, "cutTxt": "11:00am*", "crew": "Yes (on foot)"}, {"n": "Placer High School (finish)", "mi": 100.2, "cr": 849, "h24": 1440, "h30": 1800, "cut": 1800, "cutTxt": "11:00am", "crew": "Yes"}];
+document.getElementById("calc").href="../../calculator/"+"#p=eyJkaXN0IjoxNjEuMywiZ2FpbiI6NTUxNCwic3RhcnQiOiIwNTowMCIsImdvYWwiOiIyODowMCIsImZhdGlndWUiOiIwLjEwIiwiY2FyYnMiOjYwLCJzdCI6W1siTHlvbiBSaWRnZSIsMTYuMSwiIiwwXSxbIlJlZCBTdGFyIFJpZGdlIiwyNS4zLCIiLDBdLFsiRHVuY2FuIENhbnlvbiIsMzguNiwiMTI6MzAiLDBdLFsiUm9iaW5zb24gRmxhdCIsNDguMywiMTQ6MTAiLDBdLFsiTWlsbGVyJ3MgRGVmZWF0Iiw1Ni4zLCIxNjowNSIsMF0sWyJEdXN0eSBDb3JuZXJzIiw2Mi4zLCIxNjowNSIsMF0sWyJMYXN0IENoYW5jZSIsNzAuMiwiMTc6MjUiLDBdLFsiRGV2aWwncyBUaHVtYiIsNzcuMiwiMTk6MTAiLDBdLFsiRWwgRG9yYWRvIENyZWVrIiw4NS42LCIyMDo0MCIsMF0sWyJNaWNoaWdhbiBCbHVmZiIsOTAuMSwiMjE6NTUiLDBdLFsiRm9yZXN0aGlsbCIsOTkuOCwiMjM6NDUiLDBdLFsiRGFyZGFuZWxsZXMgKENhbC0xKSIsMTA1LjYsIjAyOjQwIiwwXSxbIlBlYWNoc3RvbmUgKENhbC0yKSIsMTEzLjUsIjAyOjQwIiwwXSxbIkZvcmQncyBCYXIgKENhbC0zKSIsMTE3LjgsIjA1OjAwIiwwXSxbIlJ1Y2t5IENodWNreSIsMTI1LjIsIjA1OjAwIiwwXSxbIkdyZWVuIEdhdGUiLDEyOC4xLCIwNTo1MCIsMF0sWyJBdWJ1cm4gTGFrZSBUcmFpbHMiLDEzNi42LCIwNzoxNSIsMF0sWyJRdWFycnkgUmQiLDE0NS42LCIwODo0MCIsMF0sWyJQb2ludGVkIFJvY2tzIiwxNTEuNiwiMDk6NDAiLDBdLFsiUm9iaWUgUG9pbnQiLDE1OS4yLCIxMTowMCIsMF0sWyJQbGFjZXIgSGlnaCBTY2hvb2wiLDE2MS4zLCIxMTowMCIsMF1dfQ%3D%3D";
+const g=document.getElementById("g"),rows=document.getElementById("rows");
+const clock=m=>{m=Math.round(m)+300;let t=((m%1440)+1440)%1440,h=Math.floor(t/60),mi=t%60,ap=h<12?"am":"pm";h=h%12||12;return h+":"+String(mi).padStart(2,"0")+ap;};
+const dur=m=>{m=Math.round(Math.abs(m));return Math.floor(m/60)+"h"+String(m%60).padStart(2,"0");};
+function render(){
+  const G=+g.value; document.getElementById("gv").textContent=Math.floor(G/60)+":"+String(G%60).padStart(2,"0");
+  rows.textContent=""; let tight=null;
+  const res=D.map(s=>{const a=G<=1440?s.cr+(G-849)/(1440-849)*(s.h24-s.cr):s.h24+(G-1440)/360*(s.h30-s.h24);return {s,a,b:s.cut==null?null:s.cut-a};});
+  res.forEach(r=>{if(r.b!=null&&(tight==null||r.b<tight.b))tight=r;});
+  res.forEach(r=>{const tr=document.createElement("tr");if(r===tight&&r.b<120)tr.className="tight";
+    [r.s.n,r.s.mi.toFixed(1),(r.s.mi*1.609344).toFixed(1),clock(r.a),r.s.cutTxt||"–",r.b==null?"–":(r.b>=0?"+":"−")+dur(r.b),r.s.crew||"No"].forEach((c,i)=>{const td=document.createElement("td");td.textContent=c;
+      if(i===3)td.className="eta";if(i===5&&r.b!=null)td.className=r.b<60?"risk":"ok";if(i===6)td.className="crew";tr.appendChild(td);});rows.appendChild(tr);});
+  document.getElementById("sum").textContent=tight?`Tightest buffer: ${(tight.b>=0?"+":"−")+dur(tight.b)} at ${tight.s.n}, arriving ${clock(tight.a)}.`+(G>=1740?" At this pace every long stop costs you directly.":""):"";
+}
+g.addEventListener("input",render);render();
+})();
+</script>
+</body></html>
