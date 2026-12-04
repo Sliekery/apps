@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Ultra Pace and Cutoff Calculator: Aid Station ETAs from a GPX</title>
+<meta name="description" content="Free online calculator for trail races and ultramarathons. Load the course GPX or type the aid stations, set a goal time, and get an arrival time, cutoff buffer and carbs for every leg, adjusted for climbs. No sign-up.">
+<link rel="canonical" href="https://sliekery.github.io/apps/pocketcrew/calculator/">
+<meta property="og:title" content="Free ultra pace and cutoff calculator">
+<meta property="og:description" content="Aid station ETAs, cutoff buffers and fuel per leg from your GPX and goal time. Free, in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sliekery.github.io/apps/pocketcrew/calculator/">
+<meta property="og:image" content="https://sliekery.github.io/apps/pocketcrew/shots/plan.png">
+<meta name="apple-itunes-app" content="app-id=6757974111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Ultra pace and cutoff calculator",
+  "url": "https://sliekery.github.io/apps/pocketcrew/calculator/",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "Any (web browser)",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Free calculator for trail and ultramarathon races: aid station arrival times, buffer to each cutoff and carbohydrate per leg, from a GPX or a list of stations and a goal finish time. Grade-adjusted with a Minetti-style model and a late-race fatigue slope.",
+  "author": {"@type": "Person", "name": "Tom Graulus"},
+  "isPartOf": {"@type": "SoftwareApplication", "name": "Pocket Crew", "url": "https://apps.apple.com/app/id6757974111"}
+}
+</script>
+<style>
+:root{
+  --bg:#FBF8F2; --surface:#F3EEE3; --field:#FFFFFF; --ink:#1E1B16; --ink-2:#4A453C; --muted:#7A7368; --line:#DDD6C8;
+  --gold:#E6A600; --gold-ink:#1E1B16; --green:#2D7A5A; --coral:#C8471B;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#171512; --surface:#211E19; --field:#2A2620; --ink:#F2EDE3; --ink-2:#CFC7B8; --muted:#A39B8D; --line:#3A352D; --gold:#FFB800; --gold-ink:#171512; --green:#4AAF82; --coral:#FF7A4D; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",-apple-system,"Helvetica Neue",Arial,sans-serif;padding-inline:max(5vw,16px);padding-block:0 64px}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+a{color:var(--green)}
+.wrap{max-width:1080px;margin:0 auto}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:.02em;text-decoration:none;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--gold-ink);font-weight:600;text-decoration:none;padding:11px 18px;border-radius:999px;font-size:1rem;border:0;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:8px 14px;font-size:.9rem}
+header h1{font-size:2.6rem;font-weight:700;max-width:22ch}
+header p{color:var(--ink-2);max-width:66ch;margin:12px 0 22px}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start}
+.grid>*{min-width:0}
+.panel{background:var(--surface);border-radius:14px;padding:18px}
+.panel h2{font-size:1.3rem;font-weight:600;margin-bottom:10px}
+label{display:block;font-size:.9rem;font-weight:600;color:var(--ink-2);margin:12px 0 4px}
+input,select{width:100%;font:inherit;font-size:1rem;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+.file{display:block;border:1.5px dashed var(--line);border-radius:10px;padding:14px;text-align:center;cursor:pointer;color:var(--ink-2);font-size:.95rem;margin-top:4px}
+.file input{display:none}
+.stations{margin-top:6px}
+.st{display:grid;grid-template-columns:1fr 64px 74px 48px 26px;gap:6px;margin-bottom:6px}
+.st input{padding:7px 6px;font-size:.92rem}
+.st button{background:none;border:0;color:var(--muted);font-size:1.1rem;cursor:pointer}
+.sthead{display:grid;grid-template-columns:1fr 64px 74px 48px 26px;gap:6px;font-size:.75rem;color:var(--muted);font-weight:600}
+.summary{display:flex;flex-wrap:wrap;gap:22px;margin-bottom:14px}
+.summary div{min-width:110px}
+.summary b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.summary span{font-size:.85rem;color:var(--muted)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--surface);font-weight:600;font-size:.85rem;color:var(--ink-2)}
+tbody tr:last-child td{border-bottom:0}
+td.eta{font-family:"Barlow Condensed",sans-serif;font-size:1.25rem;font-weight:700}
+.ok{color:var(--green);font-weight:600}.risk{color:var(--coral);font-weight:700}
+tr.tight{background:color-mix(in srgb,var(--coral) 10%,transparent)}
+svg.profile{display:block;width:100%;height:auto;margin:4px 0 16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.cta{margin-top:26px;padding:18px 20px;border-radius:14px;background:var(--surface);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta p{margin:0;max-width:60ch;color:var(--ink-2)}
+section.how{padding:34px 0 0}
+section.how h2{font-size:1.7rem;font-weight:600;margin-bottom:8px}
+section.how p,section.how li{color:var(--ink-2);max-width:70ch}
+footer{padding-top:28px;color:var(--muted);font-size:.9rem;display:flex;gap:18px;flex-wrap:wrap}
+.note{font-size:.85rem;color:var(--muted);margin-top:8px}
+@media (max-width:860px){ .grid{grid-template-columns:1fr} header h1{font-size:2.1rem} }
+@media print{ nav,.panel,.actions,.cta,section.how,footer,header p{display:none} body{background:#fff;color:#000} .grid{display:block} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="../">POCKET CREW</a>
+  <a class="btn small" href="https://apps.apple.com/app/id6757974111">Get the app free</a>
+</nav>
+
+<header>
+  <h1>Ultra pace and cutoff calculator</h1>
+  <p>Load the course GPX, or type the aid stations, set a goal time, and see when you'll reach each station, how much buffer you'll have on its cutoff and how much to eat on each leg. Climbs and descents are taken into account. Free, nothing to sign up for, and nothing leaves your browser.</p>
+</header>
+
+<div class="grid">
+  <form class="panel" id="form" autocomplete="off">
+    <h2>Your race</h2>
+    <label class="file" id="drop">Load a course GPX (optional)<input type="file" id="gpx" accept=".gpx,application/gpx+xml"><br><span class="hint" id="gpxinfo">Named waypoints become aid stations.</span></label>
+    <div class="row2">
+      <div><label for="dist">Distance (km)</label><input id="dist" type="number" step="0.1" min="1"></div>
+      <div><label for="gain">Climb (m)</label><input id="gain" type="number" step="10" min="0"></div>
+    </div>
+    <div class="row2">
+      <div><label for="start">Start time</label><input id="start" type="time" value="06:00"></div>
+      <div><label for="goal">Goal time (h:mm)</label><input id="goal" type="text" inputmode="numeric" placeholder="11:00"></div>
+    </div>
+    <div class="row2">
+      <div><label for="fatigue">Late-race slowdown</label><select id="fatigue"><option value="0">None</option><option value="0.05">5%</option><option value="0.10" selected>10%</option><option value="0.15">15%</option><option value="0.20">20%</option></select></div>
+      <div><label for="carbs">Carbs per hour (g)</label><input id="carbs" type="number" step="5" min="0" value="60"></div>
+    </div>
+    <label>Aid stations</label>
+    <div class="sthead"><span>Name</span><span>km</span><span>Cutoff</span><span>Stop</span><span></span></div>
+    <div class="stations" id="stations"></div>
+    <div class="actions"><button type="button" class="btn ghost small" id="add">Add station</button><button type="button" class="btn ghost small" id="reset">Start over</button></div>
+    <p class="hint">Cutoff is a clock time from the roadbook (leave empty if none). Stop is minutes spent at the station.</p>
+  </form>
+
+  <div>
+    <div class="summary" id="summary"></div>
+    <svg class="profile" id="profile" viewBox="0 0 600 120" role="img" aria-label="Elevation profile"></svg>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Station</th><th>km</th><th>Arrive</th><th>Cutoff</th><th>Buffer</th><th>Leg time</th><th>Leg carbs</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="note" id="note"></p>
+    <div class="actions">
+      <button type="button" class="btn" id="print">Print pace card</button>
+      <button type="button" class="btn ghost" id="copy">Copy link to this plan</button>
+      <span class="hint" id="copied" hidden>Link copied.</span>
+    </div>
+    <div class="cta">
+      <p><strong>On race day, take it with you.</strong> Pocket Crew does this in the app, adds a fuel plan from food you've tested, and shows only the next station, offline. It's free on iPhone.</p>
+      <a class="btn" href="https://apps.apple.com/app/id6757974111">Get Pocket Crew</a>
+    </div>
+  </div>
+</div>
+
+<section class="how">
+  <h2>How the calculation works</h2>
+  <p>Your goal time, minus planned stops, is spread over the course by effort rather than by distance. Each stretch is weighted by its gradient with the quadratic model used by ultraPacer (after Minetti): 1 + 0.034·g + 0.0021·g², with g the grade in percent. Gentle descents come out fastest; steep descents and climbs slower. A late-race slowdown then shifts time toward the second half, because nearly everyone positive-splits an ultra.</p>
+  <p>Without a GPX, each leg's effort is its distance plus one kilometre per 100 m of climb (the ITRA km-effort rule), with the climb spread evenly. Cutoffs are compared as clock times, which is how race roadbooks give them. The buffer that matters most is the smallest one, usually two-thirds of the way in: under 30 minutes, the goal is a wish.</p>
+  <p>Want the reasoning? Read the <a href="../#cutoffs">guide to planning cutoffs for your first 100K</a>, or see <a href="../compare/">how Pocket Crew compares with other planners</a>.</p>
+</section>
+
+<footer>
+  <span>© 2026 Tom Graulus · Belgium</span>
+  <a href="../">Pocket Crew</a>
+  <a href="../compare/">Compare apps</a>
+  <a href="https://apps.apple.com/app/id6757974111">App Store</a>
+</footer>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const EXAMPLE = {name:"Example 50K", dist:50, gain:2200, start:"06:00", goal:"8:30", fatigue:"0.10", carbs:60,
+    st:[["Col",12,"",3],["Village",24,"11:30",8],["Ridge",37,"14:30",5],["Finish",50,"17:00",0]]};
+  let track = null; // [{d km, e m}]
+
+  function stationRow(n="", km="", cut="", stop=""){
+    const r = document.createElement("div"); r.className = "st";
+    r.innerHTML = '<input aria-label="Station name"><input aria-label="Distance in km" type="number" step="0.1" min="0"><input aria-label="Cutoff clock time" type="time"><input aria-label="Stop in minutes" type="number" min="0" step="1"><button type="button" aria-label="Remove station">×</button>';
+    const [a,b,c,d] = r.querySelectorAll("input"); a.value=n; b.value=km; c.value=cut; d.value=stop;
+    r.querySelector("button").onclick = () => { r.remove(); calc(); };
+    r.addEventListener("input", calc);
+    $("stations").appendChild(r);
+  }
+  function load(s){
+    $("dist").value=s.dist; $("gain").value=s.gain; $("start").value=s.start; $("goal").value=s.goal;
+    $("fatigue").value=s.fatigue; $("carbs").value=s.carbs; $("stations").innerHTML="";
+    s.st.forEach(x=>stationRow(...x));
+  }
+  function state(){
+    return {dist:+$("dist").value, gain:+$("gain").value||0, start:$("start").value, goal:$("goal").value,
+      fatigue:$("fatigue").value, carbs:+$("carbs").value||0,
+      st:[...$("stations").children].map(r=>{const v=[...r.querySelectorAll("input")].map(i=>i.value); return [v[0], v[1]===""?"":+v[1], v[2], v[3]===""?"":+v[3]];})};
+  }
+  const parseHM = s => { const m=String(s||"").trim().match(/^(\d{1,3})(?::(\d{1,2}))?$/); return m ? (+m[1])*60 + (+(m[2]||0)) : NaN; };
+  const clock = min => { const t=((Math.round(min)%1440)+1440)%1440; return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"); };
+  const dur = min => { min=Math.round(min); return Math.floor(min/60)+"h"+String(Math.abs(min%60)).padStart(2,"0"); };
+  const gf = g => { g=Math.max(-40,Math.min(40,g)); return 1 + 0.034*g + 0.0021*g*g; };
+
+  function calc(){
+    const s = state();
+    const goal = parseHM(s.goal), startMin = parseHM(s.start.replace(/^(\d+):(\d+).*/,"$1:$2"));
+    const dist = s.dist || (track ? track[track.length-1].d : 0);
+    let st = s.st.filter(x=>x[1]!=="" && x[1]>0 && x[1]<=dist+0.05).sort((a,b)=>a[1]-b[1]);
+    if (!st.length || Math.abs(st[st.length-1][1]-dist)>0.05) st.push(["Finish", dist, "", 0]);
+    const out=$("rows"), sum=$("summary"); out.innerHTML=""; sum.innerHTML="";
+    if (!(dist>0) || !(goal>0)) { $("note").textContent="Enter a distance and a goal time like 11:00."; drawProfile(dist); return; }
+    const stops = st.slice(0,-1).reduce((a,x)=>a+(+x[3]||0),0);
+    const moving = goal - stops;
+    if (moving <= 0) { $("note").textContent="Your stops add up to more than the goal time."; return; }
+    // effort weight at distance d (km): integrate along the course in 100 m steps
+    const F = +s.fatigue, step = 0.1, nSteps = Math.ceil(dist/step);
+    const w = new Float64Array(nSteps);
+    for (let i=0;i<nSteps;i++){
+      const d0=i*step, d1=Math.min(dist,(i+1)*step), len=d1-d0;
+      let base;
+      if (track) { const g = (elevAt(d1)-elevAt(d0))/(len*1000)*100; base = len*gf(g); }
+      else { base = len*(1 + (s.gain/dist)/100); }
+      w[i] = base * (1 + F*((d0+d1)/2/dist));
+    }
+    const total = w.reduce((a,b)=>a+b,0), k = moving/total;
+    const cumAt = d => { let t=0; const n=Math.min(nSteps, d/step); const full=Math.floor(n); for(let i=0;i<full;i++) t+=w[i]; if(full<nSteps) t+=w[full]*(n-full); return t*k; };
+    let prevMove=0, stopSoFar=0, tight=null, rowsData=[];
+    st.forEach((x,idx)=>{
+      const mv = cumAt(x[1]); const arrive = startMin + mv + stopSoFar;
+      const legMin = mv - prevMove; prevMove = mv;
+      const cut = parseHM((x[2]||"").replace(/^(\d+):(\d+).*/,"$1:$2"));
+      let buf = null;
+      if (!isNaN(cut)) { let c=cut; while (c < startMin - 1) c += 1440; while (c < arrive - 720) c += 1440; buf = c - arrive; }
+      rowsData.push({name:x[0]||("Station "+(idx+1)), km:x[1], arrive, cut:x[2], buf, legMin, carbs: s.carbs*legMin/60});
+      if (buf!==null && (tight===null || buf < tight.buf)) tight = rowsData[rowsData.length-1];
+      stopSoFar += (+x[3]||0);
+    });
+    rowsData.forEach(r=>{
+      const tr=document.createElement("tr"); if (tight && r===tight) tr.className="tight";
+      const cells=[r.name, r.km.toFixed(1), clock(r.arrive), r.cut||"–",
+        r.buf===null?"–":(r.buf>=0?"+":"−")+dur(Math.abs(r.buf)), dur(r.legMin), Math.round(r.carbs)+" g"];
+      cells.forEach((c,i)=>{ const td=document.createElement("td"); td.textContent=c;
+        if(i===2) td.className="eta"; if(i===4 && r.buf!==null) td.className = r.buf<30 ? "risk" : "ok"; tr.appendChild(td); });
+      out.appendChild(tr);
+    });
+    const fin = rowsData[rowsData.length-1];
+    const avg = moving/dist;
+    [["Finish at",clock(fin.arrive)],["Moving pace",(()=>{const sec=Math.round(avg*60);return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0")+"/km";})()],
+     ["Tightest buffer", tight ? (tight.buf>=0?"+":"−")+dur(Math.abs(tight.buf)) : "–"],["Carbs, whole race",Math.round(s.carbs*moving/60)+" g"]]
+      .forEach(([l,v])=>{ const d=document.createElement("div"); const b=document.createElement("b"); b.textContent=v; const sp=document.createElement("span"); sp.textContent=l; d.append(b,sp); sum.appendChild(d); });
+    $("note").textContent = tight ? (tight.buf<0 ? `At this goal you miss the cutoff at ${tight.name}. Aim faster or plan shorter stops.` :
+      tight.buf<30 ? `Under 30 minutes of buffer at ${tight.name}: one bad patch and the cutoff decides your race.` :
+      `Smallest buffer is at ${tight.name}.`) : "Add cutoff times to see your buffer at each station.";
+    drawProfile(dist, rowsData);
+    try { history.replaceState(null,"","#p="+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(state())))))); } catch(e){}
+  }
+  function elevAt(d){
+    let lo=0, hi=track.length-1; if (d<=track[0].d) return track[0].e; if (d>=track[hi].d) return track[hi].e;
+    while (hi-lo>1){ const m=(lo+hi)>>1; if (track[m].d<d) lo=m; else hi=m; }
+    const a=track[lo], b=track[hi], t=(d-a.d)/((b.d-a.d)||1); return a.e+(b.e-a.e)*t;
+  }
+  function drawProfile(dist, rows){
+    const svg=$("profile"); svg.innerHTML="";
+    if (!(dist>0)) return;
+    const W=600,H=120,pad=6; let pts=[];
+    if (track){ const n=200; for(let i=0;i<=n;i++){ const d=dist*i/n; pts.push([d,elevAt(d)]);} }
+    else { pts=[[0,0],[dist,0]]; }
+    const es=pts.map(p=>p[1]), mn=Math.min(...es), mx=Math.max(...es)||1, rng=(mx-mn)||1;
+    const X=d=>pad+(W-2*pad)*d/dist, Y=e=>H-pad-(H-2*pad-14)*(track?(e-mn)/rng:0.15);
+    const line=pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" ");
+    const ns="http://www.w3.org/2000/svg";
+    const area=document.createElementNS(ns,"path"); area.setAttribute("d",line+` L${X(dist)} ${H-pad} L${X(0)} ${H-pad} Z`); area.setAttribute("fill","var(--gold)"); area.setAttribute("fill-opacity",".18"); svg.appendChild(area);
+    const l=document.createElementNS(ns,"path"); l.setAttribute("d",line); l.setAttribute("fill","none"); l.setAttribute("stroke","var(--gold)"); l.setAttribute("stroke-width","2.5"); svg.appendChild(l);
+    (rows||[]).forEach(r=>{ const c=document.createElementNS(ns,"circle"); c.setAttribute("cx",X(r.km)); c.setAttribute("cy",Y(track?elevAt(r.km):0)); c.setAttribute("r","4.5");
+      c.setAttribute("fill", r.buf!==null && r.buf<30 ? "var(--coral)" : "var(--green)"); svg.appendChild(c); });
+    svg.setAttribute("aria-label", track ? `Elevation profile, ${Math.round(mn)} to ${Math.round(mx)} m` : "Course line (no GPX loaded)");
+  }
+  function readGPX(text){
+    const doc = new DOMParser().parseFromString(text,"application/xml");
+    const pts=[...doc.getElementsByTagName("trkpt")]; if(!pts.length) pts.push(...doc.getElementsByTagName("rtept"));
+    if (pts.length<2) { $("gpxinfo").textContent="No track found in that file."; return; }
+    const R=6371, rad=x=>x*Math.PI/180; let d=0, prev=null, out=[], gain=0, lastE=null;
+    for (const p of pts){ const la=+p.getAttribute("lat"), lo=+p.getAttribute("lon"); const eEl=p.getElementsByTagName("ele")[0]; const e=eEl?+eEl.textContent:0;
+      if(prev){ const dla=rad(la-prev[0]), dlo=rad(lo-prev[1]); const a=Math.sin(dla/2)**2+Math.cos(rad(prev[0]))*Math.cos(rad(la))*Math.sin(dlo/2)**2; d+=2*R*Math.asin(Math.sqrt(a)); }
+      out.push({d,e,la,lo}); prev=[la,lo]; }
+    // smooth elevation over ~50 m for grade and gain
+    const sm=out.map((p,i)=>{ let s=0,n=0; for(let j=i;j>=0&&p.d-out[j].d<0.025;j--){s+=out[j].e;n++;} for(let j=i+1;j<out.length&&out[j].d-p.d<0.025;j++){s+=out[j].e;n++;} return {d:p.d,e:s/n,la:p.la,lo:p.lo}; });
+    sm.forEach(p=>{ if(lastE!==null && p.e>lastE) gain+=p.e-lastE; lastE=p.e; });
+    track=sm;
+    $("dist").value=d.toFixed(1); $("gain").value=Math.round(gain/10)*10;
+    const wpts=[...doc.getElementsByTagName("wpt")].map(w=>{ const la=+w.getAttribute("lat"), lo=+w.getAttribute("lon"); const nm=(w.getElementsByTagName("name")[0]||{}).textContent||"";
+      let best=0,bd=1e9; sm.forEach(p=>{ const q=(p.la-la)**2+((p.lo-lo)*Math.cos(rad(la)))**2; if(q<bd){bd=q;best=p.d;} }); return [nm.trim(), +best.toFixed(1)]; })
+      .filter(x=>x[0] && x[1]>0.3 && x[1]<d-0.3).sort((a,b)=>a[1]-b[1]);
+    $("stations").innerHTML=""; wpts.forEach(x=>stationRow(x[0],x[1],"",5)); stationRow("Finish",+d.toFixed(1),"",0);
+    $("gpxinfo").textContent=`${d.toFixed(1)} km, about ${Math.round(gain/10)*10} m of climb` + (wpts.length?`, ${wpts.length} stations from waypoints. Add cutoffs below.`:". Add your stations below.");
+    calc();
+  }
+  $("gpx").addEventListener("change", e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(readGPX); });
+  const drop=$("drop"); ["dragover","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault(); if(t==="drop"&&e.dataTransfer.files[0]) e.dataTransfer.files[0].text().then(readGPX);}));
+  $("form").addEventListener("input", e=>{ if(e.target.id==="dist"||e.target.id==="gain"){ if(e.target.id==="dist") track=null; } calc(); });
+  $("add").onclick=()=>{ stationRow(); };
+  $("reset").onclick=()=>{ track=null; $("gpxinfo").textContent="Named waypoints become aid stations."; load(EXAMPLE); calc(); };
+  $("print").onclick=()=>window.print();
+  $("copy").onclick=()=>{ try{ navigator.clipboard.writeText(location.href).then(()=>{ $("copied").hidden=false; setTimeout(()=>$("copied").hidden=true,2000); }); }catch(e){} };
+  let init=EXAMPLE;
+  try { const m=location.hash.match(/#p=(.+)/); if(m){ init=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]))))); init.st=init.st||[]; } } catch(e){ init=EXAMPLE; }
+  load(init); calc();
+})();
+</script>
+</body>
+</html>
