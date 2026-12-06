@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hong Kong Mahjong Payout Table (二五雞, 五一, 一二蚊) with Calculator</title><meta name="description" content="Hong Kong mahjong payout table: pick 二五雞, 五一 or 一二蚊, half or full spicy, 全銃 or 半銃, and see what the discarder and each player pay on a self-draw at every fan."><link rel="canonical" href="https://sliekery.github.io/apps/fantai/hk-fan-table/en/"><link rel="alternate" hreflang="zh-Hant" href="https://sliekery.github.io/apps/fantai/hk-fan-table/"><link rel="alternate" hreflang="en" href="https://sliekery.github.io/apps/fantai/hk-fan-table/en/"><link rel="alternate" hreflang="x-default" href="https://sliekery.github.io/apps/fantai/hk-fan-table/">
+<meta property="og:title" content="Hong Kong Mahjong Payout Table (二五雞, 五一, 一二蚊) with Calculator"><meta property="og:description" content="Hong Kong mahjong payout table: pick 二五雞, 五一 or 一二蚊, half or full spicy, 全銃 or 半銃, and see what the discarder and each player pay on a self-draw at every fan."><meta property="og:url" content="https://sliekery.github.io/apps/fantai/hk-fan-table/en/"><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet"><style>
+/* VOICE everyday, at the mahjong table
+   IDEA the printed payout card that sits beside the tiles
+   PICTURE the live payout table on a felt-green card
+   COLOUR paper ground, felt green, seal red accent
+   TYPE Noto Serif TC display + system text
+   LAYOUT title, controls and table in the first screen; notes below in two columns */
+:root{--paper:#F7F2E7;--ink:#1E1B16;--muted:#5E574C;--felt:#1E5A43;--felt2:#174a37;--feltink:#F3EEDF;--seal:#B3261E;--card:#FFFDF8;--line:#E3DACA;--chip:#E9E1D0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#15130F;--ink:#F1ECE1;--muted:#B5AC9C;--felt:#1A4D3A;--felt2:#143E2F;--feltink:#F3EEDF;--seal:#E5675D;--card:#1E1B16;--line:#353027;--chip:#2A261F}}
+:root[data-theme="dark"]{--paper:#15130F;--ink:#F1ECE1;--muted:#B5AC9C;--felt:#1A4D3A;--felt2:#143E2F;--feltink:#F3EEDF;--seal:#E5675D;--card:#1E1B16;--line:#353027;--chip:#2A261F}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"PingFang HK","PingFang TC","Microsoft JhengHei","Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:24px max(5vw,16px) 56px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;font-size:15px}
+nav .brand{font-family:"Noto Serif TC",serif;font-weight:700;color:var(--seal);text-decoration:none;font-size:19px}
+nav .langs a,nav .langs strong{margin-left:10px}
+a{color:var(--seal)}
+h1{font-family:"Noto Serif TC",serif;font-size:clamp(32px,6vw,48px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px}
+.lede{max-width:44em;margin:0 0 20px;font-size:18px}
+.card{background:var(--felt);color:var(--feltink);border-radius:22px;padding:20px 20px 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;margin-bottom:16px}
+.ctl{min-width:0}.ctl>span{display:block;font-size:14px;opacity:.85;margin-bottom:5px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:15px;border:1px solid rgba(243,238,223,.35);background:transparent;color:var(--feltink);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--feltink);color:var(--felt2);border-color:var(--feltink);font-weight:600}
+.num{display:inline-flex;align-items:center;gap:6px}
+.num input,.num select{font:inherit;font-size:16px;width:5.2em;border-radius:10px;border:1px solid rgba(243,238,223,.35);background:var(--felt2);color:var(--feltink);padding:5px 8px;min-height:36px}
+.tablewrap{overflow-x:auto;background:var(--card);color:var(--ink);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:14px;font-weight:600;color:var(--muted);background:var(--card);position:sticky;top:0}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-family:"Noto Serif TC",serif;font-weight:700}
+tr.limit td{background:var(--chip)}tr.limit td:first-child::after{content:attr(data-tag);font:600 12px/1 -apple-system,sans-serif;color:var(--seal);border:1.5px solid var(--seal);border-radius:4px;padding:2px 4px;margin-left:8px;vertical-align:2px}
+.note{font-size:14px;opacity:.85;margin:10px 2px 0}
+.result{background:var(--card);color:var(--ink);border-radius:14px;padding:16px 18px}
+.result .big{font-family:"Noto Serif TC",serif;font-size:clamp(28px,5vw,40px);font-weight:700;line-height:1.15}
+.result .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:7px 0}
+.result .row:last-child{border:0}.result .row b{font-variant-numeric:tabular-nums}
+.result .sum{color:var(--muted);font-size:15px;margin-top:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;margin-top:34px}
+.grid section{min-width:0}
+h2{font-family:"Noto Serif TC",serif;font-size:22px;line-height:1.3;margin:22px 0 6px}
+.app{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:20px 22px}
+.app h2{margin-top:0}.app p{margin:.3em 0 0}
+.btn{display:inline-block;background:var(--seal);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:11px 20px}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+footer{margin-top:40px;font-size:14px;color:var(--muted)}footer p{margin:4px 0}
+@media (max-width:720px){.grid,.app{grid-template-columns:1fr}.controls{gap:12px}th,td{padding:8px 9px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Hong Kong mahjong payout table", "url": "https://sliekery.github.io/apps/fantai/hk-fan-table/en/", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Person", "name": "Tom Graulus"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do 二五雞, 五一 and 一二蚊 mean?", "acceptedAnswer": {"@type": "Answer", "text": "They are stake levels with the same rules and different amounts: 五一 is twice 二五雞 and 一二蚊 four times. Half spicy 5 fan off a discard is $24, $48 and $96."}}, {"@type": "Question", "name": "How much is 5 fan at 二五雞?", "acceptedAnswer": {"@type": "Answer", "text": "Half spicy: $24 from the discarder under 全銃; under 半銃 $12 from the discarder and $6 from each other player; $12 each on a self-draw."}}, {"@type": "Question", "name": "What happens above the limit?", "acceptedAnswer": {"@type": "Answer", "text": "Hands above the limit (滿糊, 爆棚) pay as the limit. Tables usually set it at 8, 10 or 13 fan."}}]}]}</script></head><body><div class="wrap"><nav><a class="brand" href="../../">番台 FanTai</a><span class="langs"><a href="../" hreflang="zh-Hant-HK">中文</a><a href="../../taiwan-tai/">Taiwan 底/台 calculator (Chinese)</a></span></nav>
+<h1>Hong Kong mahjong payout table</h1><p class="lede">Pick your table&#x27;s stake and rules. The table shows what the discarder pays and what each player pays on a self-draw, at every fan.</p>
+<div class="card"><div class="controls">
+<div class="ctl"><span>Stake</span><span class="seg" id="stake"><button type="button" data-v="25" aria-pressed="false">二五雞 $0.25/$0.50</button><button type="button" data-v="50" aria-pressed="false">五一 $0.50/$1</button><button type="button" data-v="100" aria-pressed="true">一二蚊 $1/$2</button><button type="button" data-v="200" aria-pressed="false">二四 $2/$4</button><button type="button" data-v="500" aria-pressed="false">五十 $5/$10</button></span></div>
+<div class="ctl"><span>Progression</span><span class="seg" id="spicy"><button type="button" data-v="half" aria-pressed="true">Half spicy 半辣上</button><button type="button" data-v="full" aria-pressed="false">Full spicy 辣辣上</button></span></div>
+<div class="ctl"><span>Discard rule</span><span class="seg" id="shoot"><button type="button" data-v="full" aria-pressed="true">Discarder pays all 全銃</button><button type="button" data-v="half" aria-pressed="false">Shared 半銃</button></span></div>
+<div class="ctl"><span>Min fan / Limit</span><span class="num"><select id="lo" aria-label="Min fan"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>–<select id="hi" aria-label="Limit"><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10" selected>10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option></select></span></div>
+</div><div class="tablewrap"><table id="tbl"><thead><tr><th>Fan</th><th>Discarder pays</th><th>Self-draw, each pays</th><th>Self-draw total</th></tr></thead><tbody><tr><td>3 fan</td><td>$32</td><td>$16</td><td>$48</td></tr><tr><td>4 fan</td><td>$64</td><td>$32</td><td>$96</td></tr><tr><td>5 fan</td><td>$96</td><td>$48</td><td>$144</td></tr><tr><td>6 fan</td><td>$128</td><td>$64</td><td>$192</td></tr><tr><td>7 fan</td><td>$192</td><td>$96</td><td>$288</td></tr><tr><td>8 fan</td><td>$256</td><td>$128</td><td>$384</td></tr><tr><td>9 fan</td><td>$384</td><td>$192</td><td>$576</td></tr><tr class="limit"><td data-tag="limit">10 fan</td><td>$512</td><td>$256</td><td>$768</td></tr></tbody></table></div><p class="note" id="cap"></p></div>
+<div class="grid"><section><h2>Examples (一二蚊, half spicy, 3–10 fan)</h2><p>3 fan off a discard, 全銃: the discarder pays $32.</p><p>The same hand under 半銃: the discarder pays $16 and the other two pay $8 each.</p><p>4 fan self-drawn: all three pay $32 each, so the winner collects $96.</p><p>12 fan with a 10 fan limit: it pays as 10 fan, $512 from the discarder.</p></section><section><h2>Half spicy vs full spicy</h2><p>Full spicy (辣辣上) doubles with every fan: 1, 2, 4, 8, 16, 32…</p><p>Half spicy (半辣上) doubles up to 4 fan, then rises in half steps: 16, 24, 32, 48, 64…</p><p>So the two split from 5 fan on. At 一二蚊, 5 fan off a discard is $128 full spicy and $96 half spicy.</p></section><section><h2>全銃 vs 半銃</h2><p>全銃: the player who discarded the winning tile pays the whole amount.</p><p>半銃 (陪銃): the discarder pays half and the other two pay a quarter each.</p><p>A self-draw is the same in both: each of the three pays half the discard amount, so the winner collects one and a half times it.</p></section><section><h2>False win (詐糊)</h2><p>The common rule: the offender pays each of the other three the limit amount. At 一二蚊, half spicy, 10 fan limit that is $512 each, $1,536 in all.</p><p>Some tables are gentler and charge a self-draw at a set fan. Agree before you start.</p></section><section><h2>Is there a dealer bonus?</h2><p>No. Hong Kong rules have no dealer fan. The dealer keeps the deal after a win; after a draw the traditional rule keeps it too, though many tables pass it.</p></section><section><h2>Questions</h2><details><summary>What do 二五雞, 五一 and 一二蚊 mean?</summary><p>They are stake levels with the same rules and different amounts: 五一 is twice 二五雞 and 一二蚊 four times. Half spicy 5 fan off a discard is $24, $48 and $96.</p></details><details><summary>How much is 5 fan at 二五雞?</summary><p>Half spicy: $24 from the discarder under 全銃; under 半銃 $12 from the discarder and $6 from each other player; $12 each on a self-draw.</p></details><details><summary>What happens above the limit?</summary><p>Hands above the limit (滿糊, 爆棚) pay as the limit. Tables usually set it at 8, 10 or 13 fan.</p></details></section></div>
+<div class="app"><div><h2>Keep score with FanTai</h2><p>Tap who won, self-draw or who discarded, and the fan. Every player&#x27;s total updates at once, and settle-up shows who pays whom. Taiwan 底/台 too. No ads, no account, data stays on your phone.</p></div><div><a class="btn" href="https://apps.apple.com/app/id6826621609">Get FanTai on the App Store</a></div></div>
+<footer><p>Based on Wikipedia (廣東麻雀籌碼計法, 香港麻雀, Hong Kong mahjong scoring rules). House rules vary, so agree yours before you play.</p><p>© 2026 Tom Graulus · <a href="../../">番台 FanTai</a> · <a href="../../privacy.html">Privacy</a></p></footer>
+<script>
+const L={"fan": "Fan", "disc": "Discarder pays", "others": "Other two each", "sdEach": "Self-draw, each pays", "sdTotal": "Self-draw total", "limit": "limit",fanN:n=>n+' fan',cap:s=>(['二五雞','五一','一二蚊','二四','五十'][[25,50,100,200,500].indexOf(s.unit)]+' · '+(s.spicy==='half'?'half spicy':'full spicy')+' · '+(s.shoot==='full'?'discarder pays all':'shared discard')+' · '+s.lo+' fan minimum, '+s.hi+' fan limit. Hands above the limit pay as the limit.')};
+const S={unit:100,spicy:"half",shoot:"full",lo:3,hi:10};
+function b(n,sp){n=Math.max(0,n);if(sp==="full")return 2**n;if(n<=4)return 2**n;const s=n-4,w=16*2**Math.floor(s/2);return s%2?w*3/2:w}
+function m(c){c=Math.round(c);return c%100===0?"$"+(c/100).toLocaleString("en-US"):"$"+(c/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function render(){const half=S.shoot==="half";let h='<thead><tr><th>'+L.fan+'</th><th>'+L.disc+'</th>'+(half?'<th>'+L.others+'</th>':'')+'<th>'+L.sdEach+'</th><th>'+L.sdTotal+'</th></tr></thead><tbody>';
+for(let n=S.lo;n<=S.hi;n++){const T=4*b(n,S.spicy)*S.unit,sd=Math.round(T/2);h+='<tr'+(n===S.hi?' class="limit" data-tag="'+L.limit+'"':'')+'><td'+(n===S.hi?' data-tag="'+L.limit+'"':'')+'>'+L.fanN(n)+'</td><td>'+m(half?T/2:T)+'</td>'+(half?'<td>'+m(T/4)+'</td>':'')+'<td>'+m(sd)+'</td><td>'+m(3*sd)+'</td></tr>'}
+document.getElementById("tbl").innerHTML=h+'</tbody>';document.getElementById("cap").textContent=L.cap(S)}
+function wire(id,key,num){document.getElementById(id).addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t)return;S[key]=num?+t.dataset.v:t.dataset.v;for(const x of document.querySelectorAll("#"+id+" button"))x.setAttribute("aria-pressed",x===t?"true":"false");render()})}
+wire("stake","unit",1);wire("spicy","spicy");wire("shoot","shoot");
+for(const [id,key] of [["lo","lo"],["hi","hi"]])document.getElementById(id).addEventListener("change",ev=>{S[key]=+ev.target.value;if(S.lo>S.hi){if(key==="lo")S.hi=S.lo;else S.lo=S.hi;document.getElementById("lo").value=S.lo;document.getElementById("hi").value=S.hi}render()});
+render();
+</script></div></body></html>

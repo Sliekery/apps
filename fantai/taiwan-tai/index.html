@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台灣麻將怎麼算錢：底台、自摸、莊家台與連莊拉莊計算器</title><meta name="description" content="台灣十六張麻將算錢：選好底台、輸入台數，馬上算出放槍或自摸各家要付多少，莊家台和連N拉N自動加上。附30/10、50/20、100/20、300/100對照表與範例。"><link rel="canonical" href="https://sliekery.github.io/apps/fantai/taiwan-tai/"><link rel="alternate" hreflang="zh-Hant-TW" href="https://sliekery.github.io/apps/fantai/taiwan-tai/">
+<meta property="og:title" content="台灣麻將怎麼算錢：底台、自摸、莊家台與連莊拉莊計算器"><meta property="og:description" content="台灣十六張麻將算錢：選好底台、輸入台數，馬上算出放槍或自摸各家要付多少，莊家台和連N拉N自動加上。附30/10、50/20、100/20、300/100對照表與範例。"><meta property="og:url" content="https://sliekery.github.io/apps/fantai/taiwan-tai/"><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet"><style>
+/* VOICE everyday, at the mahjong table
+   IDEA the printed payout card that sits beside the tiles
+   PICTURE the live payout table on a felt-green card
+   COLOUR paper ground, felt green, seal red accent
+   TYPE Noto Serif TC display + system text
+   LAYOUT title, controls and table in the first screen; notes below in two columns */
+:root{--paper:#F7F2E7;--ink:#1E1B16;--muted:#5E574C;--felt:#1E5A43;--felt2:#174a37;--feltink:#F3EEDF;--seal:#B3261E;--card:#FFFDF8;--line:#E3DACA;--chip:#E9E1D0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#15130F;--ink:#F1ECE1;--muted:#B5AC9C;--felt:#1A4D3A;--felt2:#143E2F;--feltink:#F3EEDF;--seal:#E5675D;--card:#1E1B16;--line:#353027;--chip:#2A261F}}
+:root[data-theme="dark"]{--paper:#15130F;--ink:#F1ECE1;--muted:#B5AC9C;--felt:#1A4D3A;--felt2:#143E2F;--feltink:#F3EEDF;--seal:#E5675D;--card:#1E1B16;--line:#353027;--chip:#2A261F}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"PingFang HK","PingFang TC","Microsoft JhengHei","Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:24px max(5vw,16px) 56px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;font-size:15px}
+nav .brand{font-family:"Noto Serif TC",serif;font-weight:700;color:var(--seal);text-decoration:none;font-size:19px}
+nav .langs a,nav .langs strong{margin-left:10px}
+a{color:var(--seal)}
+h1{font-family:"Noto Serif TC",serif;font-size:clamp(32px,6vw,48px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px}
+.lede{max-width:44em;margin:0 0 20px;font-size:18px}
+.card{background:var(--felt);color:var(--feltink);border-radius:22px;padding:20px 20px 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;margin-bottom:16px}
+.ctl{min-width:0}.ctl>span{display:block;font-size:14px;opacity:.85;margin-bottom:5px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:15px;border:1px solid rgba(243,238,223,.35);background:transparent;color:var(--feltink);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--feltink);color:var(--felt2);border-color:var(--feltink);font-weight:600}
+.num{display:inline-flex;align-items:center;gap:6px}
+.num input,.num select{font:inherit;font-size:16px;width:5.2em;border-radius:10px;border:1px solid rgba(243,238,223,.35);background:var(--felt2);color:var(--feltink);padding:5px 8px;min-height:36px}
+.tablewrap{overflow-x:auto;background:var(--card);color:var(--ink);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:14px;font-weight:600;color:var(--muted);background:var(--card);position:sticky;top:0}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-family:"Noto Serif TC",serif;font-weight:700}
+tr.limit td{background:var(--chip)}tr.limit td:first-child::after{content:attr(data-tag);font:600 12px/1 -apple-system,sans-serif;color:var(--seal);border:1.5px solid var(--seal);border-radius:4px;padding:2px 4px;margin-left:8px;vertical-align:2px}
+.note{font-size:14px;opacity:.85;margin:10px 2px 0}
+.result{background:var(--card);color:var(--ink);border-radius:14px;padding:16px 18px}
+.result .big{font-family:"Noto Serif TC",serif;font-size:clamp(28px,5vw,40px);font-weight:700;line-height:1.15}
+.result .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:7px 0}
+.result .row:last-child{border:0}.result .row b{font-variant-numeric:tabular-nums}
+.result .sum{color:var(--muted);font-size:15px;margin-top:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;margin-top:34px}
+.grid section{min-width:0}
+h2{font-family:"Noto Serif TC",serif;font-size:22px;line-height:1.3;margin:22px 0 6px}
+.app{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:20px 22px}
+.app h2{margin-top:0}.app p{margin:.3em 0 0}
+.btn{display:inline-block;background:var(--seal);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:11px 20px}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+footer{margin-top:40px;font-size:14px;color:var(--muted)}footer p{margin:4px 0}
+@media (max-width:720px){.grid,.app{grid-template-columns:1fr}.controls{gap:12px}th,td{padding:8px 9px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "台灣麻將底台計算", "url": "https://sliekery.github.io/apps/fantai/taiwan-tai/", "inLanguage": "zh-Hant-TW", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Person", "name": "Tom Graulus"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "底和台怎麼算？", "acceptedAnswer": {"@type": "Answer", "text": "每家要付的是「底＋台數×台」。打50/20、胡3台，就是50＋3×20＝110。放槍只有放槍的人付，自摸則三家都付。"}}, {"@type": "Question", "name": "連莊拉莊怎麼算？", "acceptedAnswer": {"@type": "Answer", "text": "莊家本身算1台，每連莊一次再加2台，也就是連一拉一。連一時莊家台是3台，連二是5台。"}}, {"@type": "Question", "name": "莊家台誰要付？", "acceptedAnswer": {"@type": "Answer", "text": "只有和莊家有關的付款才加莊家台：莊家胡牌、莊家放槍，或非莊家自摸時由莊家付的那一份。莊家自摸時三家都要付莊家台。"}}, {"@type": "Question", "name": "詐胡怎麼罰？", "acceptedAnswer": {"@type": "Answer", "text": "常見是賠每家1底6台，和莊家有關的再加莊家台。打50/20時，非莊家詐胡要付每個非莊家170，付莊家50＋7×20＝190。"}}]}]}</script></head><body><div class="wrap"><nav><a class="brand" href="../">番台 FanTai</a><span class="langs"><a href="../hk-fan-table/">香港麻雀番數表</a></span></nav>
+<h1>台灣麻將底台計算</h1><p class="lede">選好底台、輸入胡牌台數，馬上算出每家要付多少；莊家台和連莊拉莊自動加上。</p>
+<div class="card"><div class="controls">
+<div class="ctl"><span>底／台</span><span class="seg" id="preset"><button type="button" data-v="30/10" aria-pressed="false">30/10</button><button type="button" data-v="50/20" aria-pressed="true">50/20</button><button type="button" data-v="100/20" aria-pressed="false">100/20</button><button type="button" data-v="300/100" aria-pressed="false">300/100</button></span></div>
+<div class="ctl"><span>自訂</span><span class="num"><input id="base" type="number" inputmode="numeric" min="0" value="50" aria-label="底">底<input id="tai" type="number" inputmode="numeric" min="0" value="20" aria-label="台">台</span></div>
+<div class="ctl"><span>胡牌台數</span><span class="num"><input id="n" type="number" inputmode="numeric" min="0" value="3" aria-label="胡牌台數">台</span></div>
+<div class="ctl"><span>怎麼胡</span><span class="seg" id="way"><button type="button" data-v="discard" aria-pressed="true">放槍</button><button type="button" data-v="self" aria-pressed="false">自摸</button></span></div>
+<div class="ctl"><span>莊家</span><span class="seg" id="dealer"><button type="button" data-v="none" aria-pressed="true" id="dl-none">莊家沒參與</button><button type="button" data-v="winner" aria-pressed="false">贏家是莊家</button><button type="button" data-v="payer" aria-pressed="false" id="dl-payer">放槍的人是莊家</button></span></div>
+<div class="ctl"><span>連莊次數</span><span class="num">連<input id="N" type="number" inputmode="numeric" min="0" max="20" value="0" aria-label="連莊次數"></span></div>
+<div class="ctl"><span>規則</span><label><input type="checkbox" id="dt" checked> 莊家＋1台</label>　<label><input type="checkbox" id="st" checked> 連N拉N（每連＋2台）</label></div>
+</div>
+<div class="result" aria-live="polite"><div class="big" id="big">贏家收 110</div><div id="rows"><div class="row"><span>放槍的人付</span><b>110</b></div></div><div class="sum" id="sum">50 + 3台 × 20 = 110</div></div></div>
+<h2 style="margin-top:34px">底台對照表</h2><p>每家要付的金額（未加莊家台）。放槍時由放槍的人付，自摸時三家各付這個數。</p>
+<div class="tablewrap"><table id="ref"><thead><tr><th>台數</th><th>30/10</th><th>50/20</th><th>100/20</th><th>300/100</th></tr></thead><tbody><tr><td>0台</td><td>30</td><td>50</td><td>100</td><td>300</td></tr><tr><td>1台</td><td>40</td><td>70</td><td>120</td><td>400</td></tr><tr><td>2台</td><td>50</td><td>90</td><td>140</td><td>500</td></tr><tr><td>3台</td><td>60</td><td>110</td><td>160</td><td>600</td></tr><tr><td>4台</td><td>70</td><td>130</td><td>180</td><td>700</td></tr><tr><td>5台</td><td>80</td><td>150</td><td>200</td><td>800</td></tr><tr><td>6台</td><td>90</td><td>170</td><td>220</td><td>900</td></tr><tr><td>7台</td><td>100</td><td>190</td><td>240</td><td>1,000</td></tr><tr><td>8台</td><td>110</td><td>210</td><td>260</td><td>1,100</td></tr><tr><td>9台</td><td>120</td><td>230</td><td>280</td><td>1,200</td></tr><tr><td>10台</td><td>130</td><td>250</td><td>300</td><td>1,300</td></tr><tr><td>11台</td><td>140</td><td>270</td><td>320</td><td>1,400</td></tr><tr><td>12台</td><td>150</td><td>290</td><td>340</td><td>1,500</td></tr><tr><td>13台</td><td>160</td><td>310</td><td>360</td><td>1,600</td></tr><tr><td>14台</td><td>170</td><td>330</td><td>380</td><td>1,700</td></tr><tr><td>15台</td><td>180</td><td>350</td><td>400</td><td>1,800</td></tr><tr><td>16台</td><td>190</td><td>370</td><td>420</td><td>1,900</td></tr></tbody></table></div>
+<div class="grid"><section><h2>基本算法</h2><p>放槍：只有放槍的人付「底＋台數×台」。</p><p>自摸：三家各付「底＋台數×台」。</p><p>自摸台、門清台、花台等由大家自己算進胡牌台數；本頁和 app 只會再加上莊家台。</p></section><section><h2>莊家台與連N拉N</h2><p>莊家胡牌或付錢時多算1台；每連莊一次再加2台，所以連一是3台，連二是5台。</p><p>非莊家自摸：只有莊家多付莊家台，另外兩家照原本台數付。</p><p>莊家自摸：三家都要付莊家台。</p></section><section><h2>例子（50/20，莊家台和連莊都算）</h2><p>非莊家胡4台，非莊家放槍：放槍的人付 50＋4×20＝130。</p><p>非莊家自摸3台，莊家剛上莊：兩個非莊家各付110，莊家付 50＋4×20＝130，贏家共收350。</p><p>莊家連一，自摸3台：3＋3＝6台，三家各付170，莊家收510。</p><p>莊家連二，放槍給非莊家的2台：2＋5＝7台，莊家付 50＋140＝190。</p></section><section><h2>流局要不要連莊？</h2><p>很多牌桌流局時莊家續莊，並算連莊一次；也有牌桌流局就過莊。開打前講好就好，app 裡可以開關。</p></section><section><h2>常見問題</h2><details><summary>底和台怎麼算？</summary><p>每家要付的是「底＋台數×台」。打50/20、胡3台，就是50＋3×20＝110。放槍只有放槍的人付，自摸則三家都付。</p></details><details><summary>連莊拉莊怎麼算？</summary><p>莊家本身算1台，每連莊一次再加2台，也就是連一拉一。連一時莊家台是3台，連二是5台。</p></details><details><summary>莊家台誰要付？</summary><p>只有和莊家有關的付款才加莊家台：莊家胡牌、莊家放槍，或非莊家自摸時由莊家付的那一份。莊家自摸時三家都要付莊家台。</p></details><details><summary>詐胡怎麼罰？</summary><p>常見是賠每家1底6台，和莊家有關的再加莊家台。打50/20時，非莊家詐胡要付每個非莊家170，付莊家50＋7×20＝190。</p></details></section></div>
+<div class="app"><div><h2>打牌時用番台記數</h2><p>每手按一下：誰胡、自摸還是誰放槍、幾台，四家輸贏即時算好，莊家和連莊自動加台，散局一按算清。也支援香港麻雀計番。沒有廣告，不用登入，資料只存在你的手機。</p></div><div><a class="btn" href="https://apps.apple.com/app/id6826621609">在 App Store 下載</a></div></div>
+<footer><p>算法依據：維基百科《台灣麻將》、維基教科書《臺灣麻將》及多個台灣麻將規則網站。各桌規矩不同，請以你們的講法為準。</p><p>© 2026 Tom Graulus · <a href="../">番台 FanTai</a> · <a href="../privacy.html">Privacy</a></p></footer>
+<script>
+const S={base:50,tai:20,n:3,way:"discard",dealer:"none",N:0,dt:true,st:true};
+const $=id=>document.getElementById(id);
+function f(x){return x.toLocaleString("en-US")}
+function render(){const D=(S.dt?1:0)+(S.st?2*S.N:0);const pay=k=>S.base+k*S.tai;let rows=[],total=0,sum="";
+ if(S.way==="discard"){const k=S.n+((S.dealer==="winner"||S.dealer==="payer")?D:0);const a=pay(k);rows.push(["放槍的人付",a]);total=a;sum=S.base+" + "+k+"台 × "+S.tai+" = "+f(a)}
+ else if(S.dealer==="winner"){const k=S.n+D,a=pay(k);rows.push(["三家各付",a]);total=3*a;sum=S.base+" + "+k+"台 × "+S.tai+" = "+f(a)+"，三家共 "+f(3*a)}
+ else if(S.dealer==="payer"){const a=pay(S.n),k=S.n+D,c=pay(k);rows.push(["莊家付",c],["另外兩家各付",a]);total=c+2*a;sum="莊家 "+S.base+" + "+k+"台 × "+S.tai+" = "+f(c)+"；其他 "+S.base+" + "+S.n+"台 × "+S.tai+" = "+f(a)}
+ else{const a=pay(S.n);rows.push(["三家各付",a]);total=3*a;sum=S.base+" + "+S.n+"台 × "+S.tai+" = "+f(a)}
+ $("big").textContent="贏家收 "+f(total);
+ $("rows").innerHTML=rows.map(r=>'<div class="row"><span>'+r[0]+'</span><b>'+f(r[1])+'</b></div>').join("");
+ $("sum").textContent=sum+(D&&S.dealer!=="none"?"（莊家台 "+D+" 台"+(S.N?"，連"+S.N+"拉"+S.N:"")+"）":"");
+ // dealer options depend on the way of winning
+ $("dl-payer").textContent=S.way==="discard"?"放槍的人是莊家":"莊家是付錢的一家";
+ $("dl-none").textContent=S.way==="discard"?"莊家沒參與":"沒有莊家";
+ $("dl-none").hidden=S.way!=="discard";
+ if(S.way!=="discard"&&S.dealer==="none"){S.dealer="payer";syncSeg("dealer");return render()}
+ let h='<thead><tr><th>台數</th>'+P.map(p=>'<th>'+p[0]+'/'+p[1]+'</th>').join("")+'</tr></thead><tbody>';
+ for(let n=0;n<=16;n++)h+='<tr><td>'+n+'台</td>'+P.map(p=>'<td>'+f(p[0]+n*p[1])+'</td>').join("")+'</tr>';
+ $("ref").innerHTML=h+'</tbody>'}
+function syncSeg(id){for(const x of document.querySelectorAll("#"+id+" button"))x.setAttribute("aria-pressed",String(x.dataset.v)===String(S[id])?"true":"false")}
+const P=[[30,10],[50,20],[100,20],[300,100]];
+$("preset").addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t)return;const [a,b]=t.dataset.v.split("/").map(Number);S.base=a;S.tai=b;$("base").value=a;$("tai").value=b;for(const x of document.querySelectorAll("#preset button"))x.setAttribute("aria-pressed",x===t?"true":"false");render()});
+for(const id of ["way","dealer"])$(id).addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t)return;S[id]=t.dataset.v;syncSeg(id);render()});
+for(const id of ["base","tai","n","N"])$(id).addEventListener("input",ev=>{const v=Math.max(0,Math.floor(+ev.target.value||0));S[id]=v;if(id==="base"||id==="tai")for(const x of document.querySelectorAll("#preset button"))x.setAttribute("aria-pressed",x.dataset.v===S.base+"/"+S.tai?"true":"false");render()});
+for(const id of ["dt","st"])$(id).addEventListener("change",ev=>{S[id]=ev.target.checked;render()});
+render();
+</script></div></body></html>

@@ -1,0 +1,9 @@
+# 番台 FanTai: mahjong scorekeeper for iPhone
+
+> Score counter for home mahjong games: Hong Kong 番 (二五雞, 五一, 一二蚊; 半辣上/辣辣上; 全銃/半銃), Taiwan 16-tile 底/台 with 莊家台 and 連N拉N, and Singapore 台. Tap who won and how; every player's total and the settle-up (找數) update at once. No ads, no account, data stays on the device. One-time Pro purchase.
+
+- [App Store](https://apps.apple.com/app/id6826621609)
+- [香港麻雀番數表 (Hong Kong payout table, Chinese)](https://sliekery.github.io/apps/fantai/hk-fan-table/)
+- [Hong Kong mahjong payout table (English)](https://sliekery.github.io/apps/fantai/hk-fan-table/en/)
+- [台灣麻將底台計算 (Taiwan 底/台 calculator)](https://sliekery.github.io/apps/fantai/taiwan-tai/)
+- [Support](https://sliekery.github.io/apps/fantai/)

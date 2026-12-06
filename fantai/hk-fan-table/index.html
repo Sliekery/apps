@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>香港麻雀番數表：二五雞、五一、一二蚊計番（辣辣上／半辣上）</title><meta name="description" content="香港麻雀番數表：選好二五雞、五一或一二蚊，辣辣上或半辣上，全銃或半銃，即時看到每個番數出銃和自摸各家要付多少。附計法說明和例子。"><link rel="canonical" href="https://sliekery.github.io/apps/fantai/hk-fan-table/"><link rel="alternate" hreflang="zh-Hant" href="https://sliekery.github.io/apps/fantai/hk-fan-table/"><link rel="alternate" hreflang="en" href="https://sliekery.github.io/apps/fantai/hk-fan-table/en/"><link rel="alternate" hreflang="x-default" href="https://sliekery.github.io/apps/fantai/hk-fan-table/">
+<meta property="og:title" content="香港麻雀番數表：二五雞、五一、一二蚊計番（辣辣上／半辣上）"><meta property="og:description" content="香港麻雀番數表：選好二五雞、五一或一二蚊，辣辣上或半辣上，全銃或半銃，即時看到每個番數出銃和自摸各家要付多少。附計法說明和例子。"><meta property="og:url" content="https://sliekery.github.io/apps/fantai/hk-fan-table/"><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet"><style>
+/* VOICE everyday, at the mahjong table
+   IDEA the printed payout card that sits beside the tiles
+   PICTURE the live payout table on a felt-green card
+   COLOUR paper ground, felt green, seal red accent
+   TYPE Noto Serif TC display + system text
+   LAYOUT title, controls and table in the first screen; notes below in two columns */
+:root{--paper:#F7F2E7;--ink:#1E1B16;--muted:#5E574C;--felt:#1E5A43;--felt2:#174a37;--feltink:#F3EEDF;--seal:#B3261E;--card:#FFFDF8;--line:#E3DACA;--chip:#E9E1D0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#15130F;--ink:#F1ECE1;--muted:#B5AC9C;--felt:#1A4D3A;--felt2:#143E2F;--feltink:#F3EEDF;--seal:#E5675D;--card:#1E1B16;--line:#353027;--chip:#2A261F}}
+:root[data-theme="dark"]{--paper:#15130F;--ink:#F1ECE1;--muted:#B5AC9C;--felt:#1A4D3A;--felt2:#143E2F;--feltink:#F3EEDF;--seal:#E5675D;--card:#1E1B16;--line:#353027;--chip:#2A261F}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"PingFang HK","PingFang TC","Microsoft JhengHei","Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:24px max(5vw,16px) 56px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;font-size:15px}
+nav .brand{font-family:"Noto Serif TC",serif;font-weight:700;color:var(--seal);text-decoration:none;font-size:19px}
+nav .langs a,nav .langs strong{margin-left:10px}
+a{color:var(--seal)}
+h1{font-family:"Noto Serif TC",serif;font-size:clamp(32px,6vw,48px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px}
+.lede{max-width:44em;margin:0 0 20px;font-size:18px}
+.card{background:var(--felt);color:var(--feltink);border-radius:22px;padding:20px 20px 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;margin-bottom:16px}
+.ctl{min-width:0}.ctl>span{display:block;font-size:14px;opacity:.85;margin-bottom:5px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:15px;border:1px solid rgba(243,238,223,.35);background:transparent;color:var(--feltink);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--feltink);color:var(--felt2);border-color:var(--feltink);font-weight:600}
+.num{display:inline-flex;align-items:center;gap:6px}
+.num input,.num select{font:inherit;font-size:16px;width:5.2em;border-radius:10px;border:1px solid rgba(243,238,223,.35);background:var(--felt2);color:var(--feltink);padding:5px 8px;min-height:36px}
+.tablewrap{overflow-x:auto;background:var(--card);color:var(--ink);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:14px;font-weight:600;color:var(--muted);background:var(--card);position:sticky;top:0}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-family:"Noto Serif TC",serif;font-weight:700}
+tr.limit td{background:var(--chip)}tr.limit td:first-child::after{content:attr(data-tag);font:600 12px/1 -apple-system,sans-serif;color:var(--seal);border:1.5px solid var(--seal);border-radius:4px;padding:2px 4px;margin-left:8px;vertical-align:2px}
+.note{font-size:14px;opacity:.85;margin:10px 2px 0}
+.result{background:var(--card);color:var(--ink);border-radius:14px;padding:16px 18px}
+.result .big{font-family:"Noto Serif TC",serif;font-size:clamp(28px,5vw,40px);font-weight:700;line-height:1.15}
+.result .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:7px 0}
+.result .row:last-child{border:0}.result .row b{font-variant-numeric:tabular-nums}
+.result .sum{color:var(--muted);font-size:15px;margin-top:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;margin-top:34px}
+.grid section{min-width:0}
+h2{font-family:"Noto Serif TC",serif;font-size:22px;line-height:1.3;margin:22px 0 6px}
+.app{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:20px 22px}
+.app h2{margin-top:0}.app p{margin:.3em 0 0}
+.btn{display:inline-block;background:var(--seal);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:11px 20px}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+footer{margin-top:40px;font-size:14px;color:var(--muted)}footer p{margin:4px 0}
+@media (max-width:720px){.grid,.app{grid-template-columns:1fr}.controls{gap:12px}th,td{padding:8px 9px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "香港麻雀番數表", "url": "https://sliekery.github.io/apps/fantai/hk-fan-table/", "inLanguage": "zh-Hant-HK", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Person", "name": "Tom Graulus"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "二五雞、五一、一二蚊有甚麼分別？", "acceptedAnswer": {"@type": "Answer", "text": "三者計法相同，只是金額比例不同：五一是二五雞的兩倍，一二蚊是二五雞的四倍。例如半辣上5番全銃，二五雞 $24、五一 $48、一二蚊 $96。"}}, {"@type": "Question", "name": "半辣上5番要付多少？", "acceptedAnswer": {"@type": "Answer", "text": "一二蚊全銃 $96；二五雞全銃 $24，半銃時出銃者 $12、其餘兩家各 $6，自摸每家 $12。"}}, {"@type": "Question", "name": "爆棚怎樣計？", "acceptedAnswer": {"@type": "Answer", "text": "超過滿糊的牌照滿糊計。滿糊是幾多番由你們枱自己定，常見是8番、10番或13番。"}}]}]}</script></head><body><div class="wrap"><nav><a class="brand" href="../">番台 FanTai</a><span class="langs"><a href="en/" hreflang="en">English</a><a href="../taiwan-tai/">台灣麻將底台計算</a></span></nav>
+<h1>香港麻雀番數表</h1><p class="lede">選好你們枱的計法，下表即時列出每個番數出銃和自摸各家要付多少。</p>
+<div class="card"><div class="controls">
+<div class="ctl"><span>計法</span><span class="seg" id="stake"><button type="button" data-v="25" aria-pressed="false">二五雞</button><button type="button" data-v="50" aria-pressed="false">五一</button><button type="button" data-v="100" aria-pressed="true">一二蚊</button><button type="button" data-v="200" aria-pressed="false">二四</button><button type="button" data-v="500" aria-pressed="false">五十</button></span></div>
+<div class="ctl"><span>辣上</span><span class="seg" id="spicy"><button type="button" data-v="half" aria-pressed="true">半辣上</button><button type="button" data-v="full" aria-pressed="false">辣辣上</button></span></div>
+<div class="ctl"><span>銃制</span><span class="seg" id="shoot"><button type="button" data-v="full" aria-pressed="true">全銃</button><button type="button" data-v="half" aria-pressed="false">半銃</button></span></div>
+<div class="ctl"><span>起糊 / 滿糊</span><span class="num"><select id="lo" aria-label="起糊"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>–<select id="hi" aria-label="滿糊"><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10" selected>10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option></select></span></div>
+</div><div class="tablewrap"><table id="tbl"><thead><tr><th>番數</th><th>出銃者付</th><th>自摸每家付</th><th>自摸共收</th></tr></thead><tbody><tr><td>3番</td><td>$32</td><td>$16</td><td>$48</td></tr><tr><td>4番</td><td>$64</td><td>$32</td><td>$96</td></tr><tr><td>5番</td><td>$96</td><td>$48</td><td>$144</td></tr><tr><td>6番</td><td>$128</td><td>$64</td><td>$192</td></tr><tr><td>7番</td><td>$192</td><td>$96</td><td>$288</td></tr><tr><td>8番</td><td>$256</td><td>$128</td><td>$384</td></tr><tr><td>9番</td><td>$384</td><td>$192</td><td>$576</td></tr><tr class="limit"><td data-tag="滿糊">10番</td><td>$512</td><td>$256</td><td>$768</td></tr></tbody></table></div><p class="note" id="cap"></p></div>
+<div class="grid"><section><h2>例子（一二蚊、半辣上、3至10番）</h2><p>3番食出銃，全銃：出銃者付 $32。</p><p>同一手如果打半銃：出銃者付 $16，其餘兩家各付 $8。</p><p>4番自摸：三家各付 $32，食糊者共收 $96。</p><p>12番而滿糊是10番：照10番計，出銃者付 $512。</p></section><section><h2>辣辣上和半辣上有甚麼分別？</h2><p>辣辣上每加一番翻一倍：1、2、4、8、16、32……</p><p>半辣上到4番為止同樣翻倍，之後每番只加半步：16、24、32、48、64……</p><p>所以由5番開始兩者不同。一二蚊5番全銃，辣辣上要付 $128，半辣上是 $96。</p></section><section><h2>全銃和半銃</h2><p>全銃：出銃的人一個人付全數，其餘兩家不用付。</p><p>半銃（又叫陪銃）：出銃者付一半，其餘兩家各付四分之一。</p><p>自摸兩者一樣：三家各付出銃數目的一半，食糊者共收一倍半。</p></section><section><h2>詐糊怎樣罰？</h2><p>常見做法是詐糊者按滿糊賠其餘三家，每家收滿糊出銃的數目。一二蚊、半辣上、10番滿糊，即每家 $512，共 $1,536。</p><p>也有枱罰得輕一點，例如照某個番數的自摸計。開局前講好就可以。</p></section><section><h2>莊家有沒有額外番數？</h2><p>香港麻雀不設莊家番。莊家食糊就繼續做莊；流局時按傳統也是連莊，但不少枱會改為過莊。</p></section><section><h2>常見問題</h2><details><summary>二五雞、五一、一二蚊有甚麼分別？</summary><p>三者計法相同，只是金額比例不同：五一是二五雞的兩倍，一二蚊是二五雞的四倍。例如半辣上5番全銃，二五雞 $24、五一 $48、一二蚊 $96。</p></details><details><summary>半辣上5番要付多少？</summary><p>一二蚊全銃 $96；二五雞全銃 $24，半銃時出銃者 $12、其餘兩家各 $6，自摸每家 $12。</p></details><details><summary>爆棚怎樣計？</summary><p>超過滿糊的牌照滿糊計。滿糊是幾多番由你們枱自己定，常見是8番、10番或13番。</p></details></section></div>
+<div class="app"><div><h2>打牌時用番台記數</h2><p>每手按一下：誰食糊、自摸還是誰出銃、幾多番，四家輸贏即時算好，散局一按找數。也支援台灣麻將底台。沒有廣告，不用登入，資料只存在你的手機。</p></div><div><a class="btn" href="https://apps.apple.com/app/id6826621609">在 App Store 下載</a></div></div>
+<footer><p>計法依據：維基百科《廣東麻雀籌碼計法》《香港麻雀》。各枱規矩不同，請以你們枱的講法為準。</p><p>© 2026 Tom Graulus · <a href="../">番台 FanTai</a> · <a href="../privacy.html">Privacy</a></p></footer>
+<script>
+const L={"fan": "番數", "disc": "出銃者付", "others": "其餘兩家各付", "sdEach": "自摸每家付", "sdTotal": "自摸共收", "limit": "滿糊",fanN:n=>n+'番',cap:s=>(['二五雞','五一','一二蚊','二四','五十'][[25,50,100,200,500].indexOf(s.unit)]+'・'+(s.spicy==='half'?'半辣上':'辣辣上')+'・'+(s.shoot==='full'?'全銃':'半銃')+'・'+s.lo+'番起糊，'+s.hi+'番滿糊。超過滿糊照滿糊計（爆棚）。')};
+const S={unit:100,spicy:"half",shoot:"full",lo:3,hi:10};
+function b(n,sp){n=Math.max(0,n);if(sp==="full")return 2**n;if(n<=4)return 2**n;const s=n-4,w=16*2**Math.floor(s/2);return s%2?w*3/2:w}
+function m(c){c=Math.round(c);return c%100===0?"$"+(c/100).toLocaleString("en-US"):"$"+(c/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function render(){const half=S.shoot==="half";let h='<thead><tr><th>'+L.fan+'</th><th>'+L.disc+'</th>'+(half?'<th>'+L.others+'</th>':'')+'<th>'+L.sdEach+'</th><th>'+L.sdTotal+'</th></tr></thead><tbody>';
+for(let n=S.lo;n<=S.hi;n++){const T=4*b(n,S.spicy)*S.unit,sd=Math.round(T/2);h+='<tr'+(n===S.hi?' class="limit" data-tag="'+L.limit+'"':'')+'><td'+(n===S.hi?' data-tag="'+L.limit+'"':'')+'>'+L.fanN(n)+'</td><td>'+m(half?T/2:T)+'</td>'+(half?'<td>'+m(T/4)+'</td>':'')+'<td>'+m(sd)+'</td><td>'+m(3*sd)+'</td></tr>'}
+document.getElementById("tbl").innerHTML=h+'</tbody>';document.getElementById("cap").textContent=L.cap(S)}
+function wire(id,key,num){document.getElementById(id).addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t)return;S[key]=num?+t.dataset.v:t.dataset.v;for(const x of document.querySelectorAll("#"+id+" button"))x.setAttribute("aria-pressed",x===t?"true":"false");render()})}
+wire("stake","unit",1);wire("spicy","spicy");wire("shoot","shoot");
+for(const [id,key] of [["lo","lo"],["hi","hi"]])document.getElementById(id).addEventListener("change",ev=>{S[key]=+ev.target.value;if(S.lo>S.hi){if(key==="lo")S.hi=S.lo;else S.lo=S.hi;document.getElementById("lo").value=S.lo;document.getElementById("hi").value=S.hi}render()});
+render();
+</script></div></body></html>
