@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sliekery.github.io/apps/pocketcrew/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://sliekery.github.io/apps/pocketcrew/compare/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://sliekery.github.io/apps/pocketcrew/calculator/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://sliekery.github.io/apps/pocketcrew/races/western-states-100/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://sliekery.github.io/apps/pocketcrew/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://sliekery.github.io/apps/pocketcrew/compare/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://sliekery.github.io/apps/pocketcrew/calculator/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://sliekery.github.io/apps/pocketcrew/races/western-states-100/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://sliekery.github.io/apps/pocketcrew/calculator/fr/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://sliekery.github.io/apps/pocketcrew/calculator/es/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://sliekery.github.io/apps/pocketcrew/calculator/it/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://sliekery.github.io/apps/pocketcrew/calculator/de/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://sliekery.github.io/apps/pocketcrew/calculator/nl/</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>

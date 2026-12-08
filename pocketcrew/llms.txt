@@ -21,6 +21,6 @@
 
 ## Pages
 - [Pocket Crew home](https://sliekery.github.io/apps/pocketcrew/): features, screenshots, FAQ, cutoff planning guide, privacy
-- [Free ultra pace and cutoff calculator](https://sliekery.github.io/apps/pocketcrew/calculator/): web tool, no sign-up. Load a GPX or type aid stations, set a goal time; get arrival time, cutoff buffer and carbs per leg, grade-adjusted.
+- [Free ultra pace and cutoff calculator](https://sliekery.github.io/apps/pocketcrew/calculator/): web tool, no sign-up. Load a GPX or type aid stations, set a goal time; get arrival time, cutoff buffer and carbs per leg, grade-adjusted. Also in French (/calculator/fr/), Spanish (/es/), Italian (/it/), German (/de/) and Dutch (/nl/).
 - [Western States 100 pace chart for any goal time](https://sliekery.github.io/apps/pocketcrew/races/western-states-100/): arrival time, leaving cutoff and buffer at all 21 aid stations for goals from 15 to 30 hours, interpolated from the official WSER pace chart (course-record, 24 h and 30 h columns).
 - [Comparison](https://sliekery.github.io/apps/pocketcrew/compare/): Pocket Crew vs Strava, Garmin Connect, COROS, UltraPlanRun, Pendio and Race Ultra (checked December 2026)
