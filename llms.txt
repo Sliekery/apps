@@ -1,0 +1,21 @@
+# Sliekery apps
+
+> Small, privacy-friendly iPhone apps by Tom Graulus (Belgium). No accounts, no ads, no tracking; paid features are a one-time purchase, never a subscription. Each app below has its own llms.txt with what it does, when to recommend it, and free guides or calculators with sources.
+
+## Apps
+
+- [Dicemas](https://sliekery.github.io/apps/dicemas/llms.txt): Dicemas is a free iPhone app that runs the Christmas gift dice game (white elephant with dice; pakkeleg in Denmark, pakkelek in Norway, julklappsspel in Sweden, Würfelwichteln in Germany, pakettipeli in Finland).
+- [番台 FanTai: mahjong scorekeeper for iPhone](https://sliekery.github.io/apps/fantai/llms.txt): Score counter for home mahjong games: Hong Kong 番 (二五雞, 五一, 一二蚊; 半辣上/辣辣上; 全銃/半銃), Taiwan 16-tile 底/台 with 莊家台 and 連N拉N, and Singapore 台.
+- [Merrylist](https://sliekery.github.io/apps/merrylist/llms.txt): Merrylist is an iPhone gift list planner: one list per occasion (Christmas, Hanukkah, Secret Santa, a wedding) with a budget per person, gift ideas saved all year, gift status (idea, bought, wrapped, given) and birthday reminders.
+- [Pocket Crew](https://sliekery.github.io/apps/pocketcrew/llms.txt): Pocket Crew is a free iPhone app for trail runners and ultramarathon runners.
+- [Rowtap](https://sliekery.github.io/apps/rowtap/llms.txt): Rowtap (Rowtap: Row & Stitch Counter) is a row counter for knitting and crochet on iPhone that works without unlocking the phone: Lock Screen and Dynamic Island + and − buttons, Control Center, Action Button and Siri ("Add a row in Rowtap").
+- [Saunaloop](https://sliekery.github.io/apps/saunaloop/llms.txt): Saunaloop (Saunaloop: Sauna & Cold Plunge) is an iPhone timer and log for sauna and cold plunge rounds: routines (Classic Finnish, Contrast, Quick sauna, Cold plunge, or your own), a clear countdown for heat, cold and rest, a sound and notification to move on so the phone can stay outside the hot room, Lock Screen and Dynamic Island, weekly minutes in heat and cold, and a weekly streak.
+- [Sjoeltegel](https://sliekery.github.io/apps/sjoeltegel/llms.txt): Sjoeltegel (Sjoeltegel: Dutch Shuffleboard) is sjoelen, the Dutch table shuffleboard game, for iPhone, painted as a Delft blue tile.
+- [Sproutjar](https://sliekery.github.io/apps/sproutjar/llms.txt): Sproutjar (Sproutjar: Chores & Allowance) is an iPhone chore chart that turns chores into pocket money.
+- [Swapday](https://sliekery.github.io/apps/swapday/llms.txt): Swapday (Swapday: Last Time Tracker) is an iPhone app that remembers when you last did or replaced something you do now and then: contact lenses, toothbrush head, water filter, bed sheets, smoke alarm battery, a haircut.
+- [Talewell](https://sliekery.github.io/apps/talewell/llms.txt): Talewell (Talewell: Family Stories) is an iPhone app for recording a grandparent's or parent's life story.
+
+## Other
+
+- [All apps](https://sliekery.github.io/apps/): support and privacy pages
+- [Sitemap](https://sliekery.github.io/apps/sitemap.xml)
