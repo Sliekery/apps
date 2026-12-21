@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forfait jours 2027 : combien de jours de repos (RTT) ? Calcul détaillé</title>
+<meta name="description" content="En 2027, un forfait de 218 jours donne 11 jours de repos (10 en Alsace-Moselle). Le calcul pas à pas, les jours fériés 2027 et un calculateur gratuit pour votre propre forfait.">
+<link rel="canonical" href="https://sliekery.github.io/apps/jourscomptes/forfait-jours-2027/">
+<meta property="og:title" content="Forfait jours 2027 : 11 jours de repos pour 218 jours">
+<meta property="og:description" content="Le calcul pas à pas, les jours fériés 2027 et un calculateur gratuit.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [
+ {"@type": "WebPage", "name": "Forfait jours 2027 : combien de jours de repos ?", "url": "https://sliekery.github.io/apps/jourscomptes/forfait-jours-2027/", "inLanguage": "fr", "dateModified": "2026-12-21", "author": {"@type": "Person", "name": "Tom Graulus"}, "about": "Jours Comptés : forfait jours"},
+ {"@type": "SoftwareApplication", "name": "Jours Comptés : forfait jours", "operatingSystem": "iOS", "applicationCategory": "BusinessApplication", "url": "https://apps.apple.com/fr/app/id6848800097", "inLanguage": "fr", "description": "Compteur de jours pour les salariés au forfait jours : chaque jour noté, solde de jours de repos en temps réel, relevé mensuel en PDF. Gratuit, achat unique facultatif, sans compte.", "author": {"@type": "Person", "name": "Tom Graulus"}, "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Téléchargement gratuit"}, {"@type": "Offer", "price": "3.99", "priceCurrency": "EUR", "description": "Achat unique facultatif (relevés PDF et CSV), sans abonnement"}]},
+ {"@type": "FAQPage", "mainEntity": [
+  {"@type": "Question", "name": "Combien de jours de repos en 2027 avec un forfait de 218 jours ?", "acceptedAnswer": {"@type": "Answer", "text": "11 jours de repos : 365 jours, moins 104 samedis et dimanches, moins 7 jours fériés tombant en semaine, moins 25 jours de congés payés, moins 218 jours travaillés. En Alsace-Moselle, avec le Vendredi saint en semaine, c'est 10 jours."}},
+  {"@type": "Question", "name": "Pourquoi y a-t-il plus de jours de repos en 2027 qu'en 2026 ?", "acceptedAnswer": {"@type": "Answer", "text": "En 2027, quatre jours fériés tombent un week-end (1er mai, 8 mai et 25 décembre un samedi, 15 août un dimanche). Il reste donc plus de jours ouvrés, et le forfait de 218 jours laisse 11 jours de repos, contre 9 en 2026."}},
+  {"@type": "Question", "name": "La journée de solidarité change-t-elle le calcul ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Le plafond de 218 jours inclut déjà la journée de solidarité : il est passé de 217 à 218 jours lors de sa création en 2004."}},
+  {"@type": "Question", "name": "J'ai plus de 25 jours de congés payés : combien de jours de repos ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque jour de congé en plus (ancienneté, fractionnement, congés conventionnels) réduit d'autant le nombre de jours de repos. Avec 27 jours de congés en 2027, un forfait de 218 jours donne 9 jours de repos."}},
+  {"@type": "Question", "name": "Mon forfait est inférieur à 218 jours : comment calculer ?", "acceptedAnswer": {"@type": "Answer", "text": "Remplacez 218 par votre nombre de jours. Avec un forfait de 214 jours en 2027, vous avez 15 jours de repos."}}
+ ]}
+]}
+</script>
+<style>
+:root { --bg:#fbfaf7; --paper:#fff; --fg:#1d1d1f; --muted:#5f6368; --line:#e6e3dc; --ink:#1f3a8a; --margin:#c8323c; --rule:#dfe6f3; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --paper:#1c2027; --fg:#eef0f3; --muted:#a9b0bb; --line:#2c323c; --ink:#9db4ff; --margin:#ff7b84; --rule:#252b35; } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { max-width:740px; margin:0 auto; padding:32px 16px 64px }
+nav { font-size:15px; margin-bottom:20px } a { color:var(--ink) }
+h1 { font-size:31px; line-height:1.2; margin:0 0 10px; font-family: "Didot", "Bodoni 72", Georgia, serif; font-weight:700 }
+h2 { font-size:22px; margin:36px 0 8px; font-family: "Didot", "Bodoni 72", Georgia, serif }
+h3 { font-size:17px; margin:22px 0 4px }
+.muted { color:var(--muted) } .small { font-size:14px }
+.answer { background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--margin); border-radius:12px; padding:16px 18px; margin:18px 0 }
+.answer .big { font-size:44px; font-weight:800; color:var(--ink); line-height:1; font-family: "Didot", "Bodoni 72", Georgia, serif }
+table { border-collapse:collapse; width:100%; margin:10px 0; background:var(--paper); border-radius:10px; overflow:hidden }
+th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line) } td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
+tr.total td { font-weight:700; color:var(--ink); border-top:2px solid var(--ink) } tr.off td { color:var(--muted) }
+.calc { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:18px; margin:14px 0;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px); }
+.calc .row { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:12px }
+.calc label { flex:1 1 150px; font-size:15px; color:var(--muted) }
+.calc input, .calc select { display:block; width:100%; margin-top:4px; font:inherit; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px }
+.calc .check { display:flex; align-items:center; gap:8px; flex:1 1 100% } .calc .check input { width:auto; margin:0 }
+.result { font-size:20px; margin-top:6px } .result strong { font-size:36px; color:var(--ink) }
+.app { display:flex; gap:20px; align-items:flex-start; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:18px; margin:16px 0 }
+.app img { width:150px; height:auto; border-radius:18px; border:1px solid var(--line); flex:none }
+.btn { display:inline-block; background:var(--ink); color:#fff; text-decoration:none; padding:10px 16px; border-radius:10px; font-weight:600; margin-top:6px }
+@media (prefers-color-scheme: dark) { .btn { color:#0d1220 } }
+@media (max-width:540px) { .app { flex-direction:column } .app img { width:130px } }
+footer { margin-top:48px; font-size:15px; color:var(--muted) }
+</style>
+</head>
+<body><main>
+<nav><a href="../">Jours Comptés</a></nav>
+
+<h1>Forfait jours 2027 : combien de jours de repos ?</h1>
+<p class="muted">Mis à jour le 21 décembre 2026</p>
+
+<div class="answer">
+  <div class="big">11 jours</div>
+  <p style="margin:8px 0 0">de repos en 2027 pour un forfait de <strong>218 jours</strong>, avec 25 jours de congés payés et les jours fériés chômés. <strong>En Alsace-Moselle : 10 jours.</strong> C'est 2 jours de plus qu'en 2026 (9 jours).</p>
+</div>
+
+<h2>Le calcul pas à pas</h2>
+<table>
+  <tr><td>Jours dans l'année 2027</td><td class="n">365</td></tr>
+  <tr><td>Samedis et dimanches</td><td class="n">− 104</td></tr>
+  <tr><td>Jours fériés tombant en semaine</td><td class="n">− 7</td></tr>
+  <tr><td><strong>Jours ouvrés</strong></td><td class="n"><strong>254</strong></td></tr>
+  <tr><td>Congés payés (5 semaines)</td><td class="n">− 25</td></tr>
+  <tr><td>Jours travaillés du forfait</td><td class="n">− 218</td></tr>
+  <tr class="total"><td>Jours de repos (souvent appelés RTT)</td><td class="n">11</td></tr>
+</table>
+<p>Pourquoi plus qu'en 2026 ? En 2027, <strong>quatre jours fériés tombent un week-end</strong> : le 1er mai, le 8 mai et le 25 décembre sont des samedis, le 15 août un dimanche. Ils ne « coûtent » donc pas de jour ouvré, et le forfait laisse plus de place au repos.</p>
+
+<h2>Les jours fériés 2027</h2>
+<table>
+  <tr><th>Jour férié</th><th>Date</th><th class="n">Compte ?</th></tr>
+  <tr><td>Jour de l'an</td><td>vendredi 1er janvier</td><td class="n">oui</td></tr>
+  <tr><td>Lundi de Pâques</td><td>lundi 29 mars</td><td class="n">oui</td></tr>
+  <tr class="off"><td>Fête du travail</td><td>samedi 1er mai</td><td class="n">week-end</td></tr>
+  <tr><td>Ascension</td><td>jeudi 6 mai</td><td class="n">oui</td></tr>
+  <tr class="off"><td>Victoire 1945</td><td>samedi 8 mai</td><td class="n">week-end</td></tr>
+  <tr><td>Lundi de Pentecôte</td><td>lundi 17 mai</td><td class="n">oui</td></tr>
+  <tr><td>Fête nationale</td><td>mercredi 14 juillet</td><td class="n">oui</td></tr>
+  <tr class="off"><td>Assomption</td><td>dimanche 15 août</td><td class="n">week-end</td></tr>
+  <tr><td>Toussaint</td><td>lundi 1er novembre</td><td class="n">oui</td></tr>
+  <tr><td>Armistice</td><td>jeudi 11 novembre</td><td class="n">oui</td></tr>
+  <tr class="off"><td>Noël</td><td>samedi 25 décembre</td><td class="n">week-end</td></tr>
+</table>
+<p class="small muted">Alsace-Moselle : en plus, Vendredi saint (vendredi 26 mars, en semaine) et Saint-Étienne (dimanche 26 décembre, week-end). Soit 8 jours fériés en semaine et 10 jours de repos.</p>
+
+<h2>Calculez pour votre forfait</h2>
+<div class="calc" id="calc">
+  <div class="row">
+    <label>Année
+      <select id="y"><option>2025</option><option>2026</option><option selected>2027</option><option>2028</option><option>2029</option><option>2030</option></select>
+    </label>
+    <label>Jours du forfait
+      <input id="f" type="number" inputmode="numeric" min="100" max="260" value="218">
+    </label>
+  </div>
+  <div class="row">
+    <label>Congés payés (jours ouvrés)
+      <input id="cp" type="number" inputmode="numeric" min="0" max="60" value="25">
+    </label>
+    <label>Autres congés (ancienneté, fractionnement…)
+      <input id="ac" type="number" inputmode="numeric" min="0" max="30" value="0">
+    </label>
+  </div>
+  <div class="row"><label class="check"><input id="am" type="checkbox"> Alsace-Moselle (Vendredi saint et 26 décembre)</label></div>
+  <div class="result" aria-live="polite"><strong id="out">11</strong> <span id="outl">jours de repos</span></div>
+  <p class="small muted" id="detail" style="margin:4px 0 0"></p>
+</div>
+
+<h2>D'une année à l'autre</h2>
+<p>Pour un forfait de 218 jours et 25 jours de congés payés :</p>
+<table>
+  <tr><th>Année</th><th class="n">Jours ouvrés</th><th class="n">Jours de repos</th><th class="n">Alsace-Moselle</th></tr>
+  <tr><td>2025</td><td class="n">251</td><td class="n">8</td><td class="n">6</td></tr>
+  <tr><td>2026</td><td class="n">252</td><td class="n">9</td><td class="n">8</td></tr>
+  <tr class="total"><td>2027</td><td class="n">254</td><td class="n">11</td><td class="n">10</td></tr>
+  <tr><td>2028 (bissextile)</td><td class="n">251</td><td class="n">8</td><td class="n">6</td></tr>
+  <tr><td>2029</td><td class="n">252</td><td class="n">9</td><td class="n">7</td></tr>
+  <tr><td>2030</td><td class="n">251</td><td class="n">8</td><td class="n">6</td></tr>
+</table>
+
+<h2>Questions fréquentes</h2>
+<h3>La journée de solidarité change-t-elle le calcul ?</h3>
+<p>Non. Le plafond de 218 jours inclut déjà la journée de solidarité : il est passé de 217 à 218 jours lors de sa création en 2004.</p>
+<h3>J'ai plus de 25 jours de congés payés.</h3>
+<p>Chaque jour de congé en plus (ancienneté, fractionnement, congés prévus par votre convention) réduit d'autant vos jours de repos. Avec 27 jours de congés en 2027, un forfait de 218 jours donne 9 jours de repos. Indiquez-les dans « Autres congés » ci-dessus.</p>
+<h3>Mon forfait est inférieur à 218 jours.</h3>
+<p>Remplacez 218 par votre nombre de jours dans le calculateur. Un forfait de 214 jours donne 15 jours de repos en 2027.</p>
+<h3>Je suis arrivé ou parti en cours d'année.</h3>
+<p>Le forfait est alors proratisé, et la méthode dépend de votre accord. Le plus simple est de compter vos jours un par un depuis votre arrivée.</p>
+<h3>Ma période de référence ne suit pas l'année civile.</h3>
+<p>Certains accords comptent du 1er juin au 31 mai, par exemple. Le principe reste le même, mais les jours fériés et les week-ends sont ceux de votre période : le chiffre peut différer de celui de l'année civile.</p>
+
+<h2>Suivre son forfait au jour le jour</h2>
+<div class="app">
+  <img src="app-bilan.jpg" alt="Écran Bilan de Jours Comptés : jours travaillés, jours de repos restants et solde du forfait" width="360" height="782" loading="lazy">
+  <div>
+    <p style="margin-top:0"><strong>Jours Comptés : forfait jours</strong> est une application iPhone pour les salariés au forfait jours. Vous notez chaque jour d'un geste (travaillé, repos, congé, demi-journée) et l'application tient le compte : jours travaillés, jours de repos restants, solde par rapport à votre forfait. Elle connaît les jours fériés, Alsace-Moselle comprise, et vous prévient quand vous enchaînez plus de 6 jours de travail ou qu'il vous reste des jours de repos à poser avant la fin de la période.</p>
+    <p>Gratuite, sans compte, vos données restent sur l'iPhone. Un achat unique de 3,99 €, sans abonnement, ajoute le relevé mensuel en PDF à transmettre à votre employeur, le bilan annuel et l'export CSV.</p>
+    <a class="btn" href="https://apps.apple.com/fr/app/id6848800097">Voir sur l'App Store</a>
+  </div>
+</div>
+
+<p class="small muted">Ce calcul suit la méthode la plus courante. Votre accord d'entreprise ou votre convention collective prime : il peut prévoir un autre nombre de jours, d'autres congés ou une autre période de référence. Le plafond de 218 jours est fixé par l'article L3121-64 du Code du travail. En cas de doute, demandez à votre service RH ou à vos représentants du personnel.</p>
+
+<footer>Jours Comptés · Tom Graulus · <a href="mailto:gentlepace.app@gmail.com">gentlepace.app@gmail.com</a> · <a href="../">Assistance</a> · <a href="../privacy.html">Confidentialité</a></footer>
+</main>
+<script>
+(function () {
+  function easter(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
+        g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+        l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+        mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(Date.UTC(y, mo - 1, da));
+  }
+  function plus(d, n) { return new Date(d.getTime() + n * 86400000); }
+  function holidays(y, am) {
+    var E = easter(y), list = [new Date(Date.UTC(y,0,1)), plus(E,1), new Date(Date.UTC(y,4,1)), new Date(Date.UTC(y,4,8)), plus(E,39),
+      plus(E,50), new Date(Date.UTC(y,6,14)), new Date(Date.UTC(y,7,15)), new Date(Date.UTC(y,10,1)), new Date(Date.UTC(y,10,11)), new Date(Date.UTC(y,11,25))];
+    if (am) { list.push(plus(E,-2)); list.push(new Date(Date.UTC(y,11,26))); }
+    return list;
+  }
+  function weekday(d) { var w = d.getUTCDay(); return w !== 0 && w !== 6; }
+  var $ = function (id) { return document.getElementById(id); };
+  function num(id, def) { var v = parseInt($(id).value, 10); return isNaN(v) ? def : v; }
+  function run() {
+    var y = parseInt($('y').value, 10), am = $('am').checked, f = num('f', 218), cp = num('cp', 25), ac = num('ac', 0);
+    var start = Date.UTC(y,0,1), end = Date.UTC(y+1,0,1), days = Math.round((end - start) / 86400000), we = 0;
+    for (var t = start; t < end; t += 86400000) { if (!weekday(new Date(t))) we++; }
+    var fe = holidays(y, am).filter(weekday).length, ouvres = days - we - fe, repos = ouvres - cp - ac - f;
+    $('out').textContent = repos;
+    $('outl').textContent = Math.abs(repos) > 1 ? 'jours de repos' : 'jour de repos';
+    $('detail').textContent = days + ' jours − ' + we + ' jours de week-end − ' + fe + ' fériés en semaine = ' + ouvres +
+      ' jours ouvrés ; − ' + (cp + ac) + ' jours de congés − ' + f + ' jours du forfait = ' + repos + '.' +
+      (repos < 0 ? ' Résultat négatif : le forfait dépasse les jours disponibles, vérifiez vos chiffres.' : '');
+  }
+  ['y','f','cp','ac','am'].forEach(function (id) { $(id).addEventListener('input', run); $(id).addEventListener('change', run); });
+  run();
+})();
+</script>
+</body>
+</html>

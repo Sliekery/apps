@@ -1,0 +1,7 @@
+# Jours Comptés : forfait jours
+
+> iPhone app (French) for employees on a French "forfait jours" contract: log each day (worked, rest, paid leave, half day), live balance of rest days against the yearly cap (usually 218 days), French public holidays including Alsace-Moselle, monthly PDF statement for the employer. Free; optional one-time purchase €3.99 (PDF and CSV), no subscription, no account, data stays on the iPhone.
+
+- App Store: https://apps.apple.com/fr/app/id6848800097
+- [Forfait jours 2027 : combien de jours de repos ?](https://sliekery.github.io/apps/jourscomptes/forfait-jours-2027/): 2027 = 11 rest days for 218 days and 25 days of paid leave (365 − 104 weekend days − 7 weekday public holidays − 25 − 218); Alsace-Moselle 10. 2026: 9; 2028: 8. Includes a calculator.
+- Support: https://sliekery.github.io/apps/jourscomptes/ · gentlepace.app@gmail.com

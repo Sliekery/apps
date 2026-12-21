@@ -6,6 +6,7 @@
 
 - [Dicemas](https://sliekery.github.io/apps/dicemas/llms.txt): Dicemas is a free iPhone app that runs the Christmas gift dice game (white elephant with dice; pakkeleg in Denmark, pakkelek in Norway, julklappsspel in Sweden, Würfelwichteln in Germany, pakettipeli in Finland).
 - [番台 FanTai: mahjong scorekeeper for iPhone](https://sliekery.github.io/apps/fantai/llms.txt): Score counter for home mahjong games: Hong Kong 番 (二五雞, 五一, 一二蚊; 半辣上/辣辣上; 全銃/半銃), Taiwan 16-tile 底/台 with 莊家台 and 連N拉N, and Singapore 台.
+- [Jours Comptés](https://sliekery.github.io/apps/jourscomptes/llms.txt): French iPhone day counter for "forfait jours" employees (rest days, paid leave, monthly PDF statement). Guide: forfait jours 2027 = 11 rest days for 218 days (https://sliekery.github.io/apps/jourscomptes/forfait-jours-2027/).
 - [Merrylist](https://sliekery.github.io/apps/merrylist/llms.txt): Merrylist is an iPhone gift list planner: one list per occasion (Christmas, Hanukkah, Secret Santa, a wedding) with a budget per person, gift ideas saved all year, gift status (idea, bought, wrapped, given) and birthday reminders.
 - [Pocket Crew](https://sliekery.github.io/apps/pocketcrew/llms.txt): Pocket Crew is a free iPhone app for trail runners and ultramarathon runners.
 - [Rowtap](https://sliekery.github.io/apps/rowtap/llms.txt): Rowtap (Rowtap: Row & Stitch Counter) is a row counter for knitting and crochet on iPhone that works without unlocking the phone: Lock Screen and Dynamic Island + and − buttons, Control Center, Action Button and Siri ("Add a row in Rowtap").
