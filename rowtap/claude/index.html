@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rowtap for Claude: knitting and crochet sums</title><meta name="description" content="A free Claude connector that spaces increases and decreases, plans shaping rows, turns gauge into stitches and sets up a row counter."><link rel="canonical" href="https://sliekery.github.io/apps/rowtap/claude/"><style>
+:root { --bg:#fbfaf7; --fg:#1d1d1f; --muted:#5f6368; --card:#fff; --line:#e6e3dc; --accent:#c2410c; }
+@media (prefers-color-scheme: dark) { :root { --bg:#121212; --fg:#f2f2f2; --muted:#a8a8a8; --card:#1c1c1e; --line:#2c2c2e; --accent:#fb923c; } }
+* { box-sizing:border-box } body { margin:0; background:var(--bg); color:var(--fg);
+  font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { max-width:720px; margin:0 auto; padding:40px 16px 64px } h1 { font-size:32px; line-height:1.2; margin:0 0 8px }
+h2 { font-size:20px; margin:28px 0 6px } h3 { font-size:17px; margin:20px 0 4px } p, li { color:var(--fg) } .muted { color:var(--muted) }
+a { color:var(--accent) } ul.apps { list-style:none; padding:0 } ul.apps li { background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:14px 16px; margin:10px 0 } nav { margin-bottom:24px; font-size:15px }
+hr { border:0; border-top:1px solid var(--line); margin:36px 0 } footer { margin-top:48px; font-size:15px; color:var(--muted) }
+</style><style>code { overflow-wrap:anywhere }</style></head><body><main><nav><a href="../">Rowtap</a> · <a href="../../">All apps</a></nav>
+<h1>Rowtap for Claude</h1>
+<p>Rowtap is a free connector for <a href="https://claude.ai">Claude</a> that does the sums in knitting and crochet patterns: where to increase or decrease, on which rows to shape, and how many stitches to cast on. Each plan comes with a link to a row counter that has it filled in.</p>
+<h2>What you can ask</h2>
+<ul>
+<li>“I have 96 stitches and need to decrease 7 evenly across a flat row. Write out the row.”</li>
+<li>“My sleeve goes from 88 to 64 stitches over 80 rows. On which rows do I decrease?”</li>
+<li>“My gauge is 22 stitches and 30 rows over 10 cm. How many stitches for a 50 cm wide cushion, multiple of 4 plus 2?”</li>
+<li>“Set up a row counter for a cable scarf: 6 rows of ribbing, then an 8-row repeat 15 times, cables crossed on row 5 of each repeat.”</li>
+</ul>
+<h2>What it does</h2>
+<ul>
+<li><strong>Space increases or decreases evenly in a row</strong>, flat or in the round, for knitting (abbreviations in 11 languages) or crochet.</li>
+<li><strong>Plan on which rows to increase or decrease</strong>, for sleeves, raglans, necklines and hat crowns.</li>
+<li><strong>Turn a gauge into stitches and rows</strong>, in centimetres or inches, rounded to your stitch multiple.</li>
+<li><strong>Set up a row counter for a pattern</strong>, with a row goal, a pattern repeat and up to 12 reminders.</li>
+</ul>
+<p>The counter opens in any browser. On an iPhone, the <a href="https://apps.apple.com/app/id6826620057">Rowtap app</a> (version 1.5 or later) can open it too and count on the Lock Screen. The connector and the web counter are free and need no account.</p>
+<h2>How to add it</h2>
+<ol>
+<li>In Claude, open Settings, then Connectors.</li>
+<li>Look for Rowtap in the directory, or choose to add a custom connector and paste this address: <code>https://rowtap.gentlepace.workers.dev/mcp</code></li>
+<li>In a chat, ask one of the questions above.</li>
+</ol>
+<h2>Good to know</h2>
+<ul>
+<li>It only calculates. It can’t read, change or delete anything of yours.</li>
+<li>On a flat piece, row 1 counts as a right-side row, and shaping is planned on right-side rows.</li>
+<li>Crochet instructions use US terms.</li>
+<li>Always compare a plan with your pattern before you cut or cast on.</li>
+</ul>
+<h2>If something goes wrong</h2>
+<ul>
+<li><strong>Claude does the sum itself.</strong> Check that Rowtap is switched on for the chat, or ask “use Rowtap”.</li>
+<li><strong>It says your numbers don’t fit.</strong> The connector says why, for instance when there are more decreases than the row has room for, and what would fit.</li>
+<li><strong>The counter opens empty.</strong> Part of the link is missing. Copy the whole link, up to the last character.</li>
+<li><strong>The count is gone.</strong> It is kept in the browser you counted in. Another browser, or a private window, starts at 0.</li>
+</ul>
+<h2>Privacy</h2>
+<p>The connector stores nothing about you or your knitting. Read the <a href="privacy.html">privacy policy</a>.</p>
+<h2>Help</h2>
+<p>Questions or a wrong sum? Write to <a href="mailto:gentlepace.app@gmail.com">gentlepace.app@gmail.com</a>.</p>
+<footer>Tom Graulus · <a href="mailto:gentlepace.app@gmail.com">gentlepace.app@gmail.com</a></footer></main></body></html>
