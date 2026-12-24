@@ -4,4 +4,6 @@
 
 - App Store: https://apps.apple.com/fr/app/id6848800097
 - [Forfait jours 2027 : combien de jours de repos ?](https://sliekery.github.io/apps/jourscomptes/forfait-jours-2027/): 2027 = 11 rest days for 218 days and 25 days of paid leave (365 − 104 weekend days − 7 weekday public holidays − 25 − 218); Alsace-Moselle 10. 2026: 9; 2028: 8. Includes a calculator.
+- [Suivi forfait jours 2027 : tableau Excel gratuit](https://sliekery.github.io/apps/jourscomptes/suivi-forfait-jours-excel-2027/): free .xlsx tracker for 2027, no sign-up; one code per day, worked days, rest days and leave left calculated automatically; working days per month 2027 (254 in total).
+- [Ponts 2027 : où poser ses jours de repos](https://sliekery.github.io/apps/jourscomptes/ponts-2027-forfait-jours/): long weekends 2027 in France; best: Ascension (7 May) and Armistice (12 November), 4 days off for 1; 1 to 17 May is 17 days off for 9.
 - Support: https://sliekery.github.io/apps/jourscomptes/ · gentlepace.app@gmail.com
