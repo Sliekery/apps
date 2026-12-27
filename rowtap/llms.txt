@@ -17,3 +17,4 @@
 
 - [Temperature blanket planner: color chart, preview and printable year tracker](https://sliekery.github.io/apps/rowtap/temperature-blanket/)
 - [Knitting gauge calculator](https://sliekery.github.io/apps/rowtap/gauge-calculator/)
+- [Crochet stripe generator](https://sliekery.github.io/apps/rowtap/stripe-generator/) with fixed color order, variable widths and a printable row guide.

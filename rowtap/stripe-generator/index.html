@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crochet Stripe Generator – Free Printable Pattern | Rowtap</title>
+<meta name="description" content="Make a striped crochet blanket or scarf. Keep your yarn colors in order, randomize stripe widths and print an exact row-by-row pattern. Free, no sign-up.">
+<link rel="canonical" href="https://sliekery.github.io/apps/rowtap/stripe-generator/">
+<meta name="apple-itunes-app" content="app-id=6826620057">
+<meta property="og:image" content="https://sliekery.github.io/apps/rowtap/stripe-generator/preview.jpg">
+<meta property="og:title" content="Crochet stripe generator · Rowtap">
+<meta property="og:description" content="Choose your yarn colors, preview the stripes and print your row guide.">
+<meta name="theme-color" content="#faf8f3">
+<link rel="stylesheet" href="style.css">
+<script src="swatch.js" defer></script><script src="planner.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Rowtap Crochet Stripe Generator","url":"https://sliekery.github.io/apps/rowtap/stripe-generator/","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="../"><svg width="38" height="38" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="21" r="15"/><path d="M4 17Q18 20 24 35M3 22Q14 24 19 36M7 12Q24 16 28 32M10 9Q16 10 20 13M21 7Q16 8 14 10M27 9Q21 10 17 15M30 13Q24 14 20 18M32 17Q26 18 24 22M33 21Q29 22 26 26M25 34C32 31 35 41 40 33"/></svg>Rowtap</a>
+<details id="more"><summary>More tools <i data-icon="down"></i></summary><div class="menu"><a href="../count/">Row counter</a><a href="../gauge-calculator/">Gauge calculator</a><a href="../temperature-blanket/">Temperature blanket</a><a href="../increase-decrease-evenly/">Stitch calculator</a></div></details>
+<a class="app" href="https://apps.apple.com/app/id6826620057">Get Rowtap <i data-icon="external"></i></a>
+</nav></header>
+<main>
+<h1>Crochet stripe generator</h1>
+<p class="intro">Pick your yarn colors, play with stripe widths and print your pattern.</p>
+<noscript>Turn on JavaScript to generate a pattern in your browser.</noscript>
+<div class="desk">
+<section class="settings panel" aria-label="Pattern settings">
+<div class="line"><h2>Yarn colors</h2><label class="picker"><i data-icon="palette"></i>Palettes <i data-icon="down"></i><select id="pal" aria-label="Choose a color palette"><option value="" disabled selected>Choose a palette</option></select></label></div>
+<div id="yarns"></div>
+<button id="add"><i data-icon="plus"></i>Add color</button>
+<label class="lock"><input type="checkbox" id="lock" checked>Keep colors in this order</label>
+<hr>
+<div class="line"><label class="heading" for="rows">Total rows</label><div class="step"><button id="minus" aria-label="Remove one row"><i data-icon="minus"></i></button><input id="rows" type="number" min="1" max="999" value="40" inputmode="numeric"><button id="plus" aria-label="Add one row"><i data-icon="plus"></i></button></div></div>
+<h2 class="widthTitle">Stripe widths <small>in rows</small></h2>
+<div id="widths" role="group" aria-label="Allowed rows per stripe"></div>
+<div class="line"><button id="custom">Custom widths</button><button id="reset">Reset</button></div>
+<div id="customBox" hidden><label for="other">Widths in rows, separated by commas</label><input id="other" placeholder="2, 4, 10" maxlength="70"></div>
+<button class="jump" id="jump">View updated pattern ↑</button>
+</section>
+<section id="preview" class="output" aria-label="Generated pattern">
+<div class="panel result" id="result">
+<div class="line toolbar"><h2 id="title">Preview</h2><div class="tabs"><button id="cloth" aria-pressed="true"><i data-icon="grid"></i>Swatch</button><button id="list" aria-pressed="false"><i data-icon="list"></i>Row guide</button></div></div>
+<div class="stage"><canvas id="canvas" role="img" aria-label="Striped yarn preview, first row at the bottom. Use Row guide for the full text pattern."></canvas><div id="guide" hidden></div><p id="error" role="alert" hidden></p></div>
+<div class="line stats"><span id="stats" aria-live="polite"></span><span id="orientation">Row 1 at bottom <i data-icon="up"></i></span></div>
+<div class="actions"><button id="shuffle" class="primary"><i data-icon="shuffle"></i>Shuffle stripes</button><button id="undo" aria-label="Undo last change" title="Undo last change" disabled><i data-icon="undo"></i></button><button id="share" aria-label="Copy share link" title="Copy share link"><i data-icon="link"></i></button><button id="print" aria-label="Print pattern or save PDF" title="Print pattern or save PDF"><i data-icon="print"></i></button></div>
+</div>
+<aside><div><h2>Count along with Rowtap</h2><p>Track rows on your iPhone Lock Screen.</p></div><button id="send">Open in Rowtap <i data-icon="external"></i></button></aside>
+</section>
+</div>
+<section class="how"><h2>How to plan a striped blanket</h2>
+<p>Choose two to eight colors. Tap a swatch to change it, type your yarn name, and use the arrows to reorder your palette. Pick a few stripe widths, then shuffle until you like the rhythm.</p>
+<details><summary>Can I vary stripe widths without changing the color order?</summary><p>Yes. Leave “Keep colors in this order” checked. For example, cream, blue and rust will always repeat in that order. Select 2, 4 and 6 to vary the number of rows per stripe. Choose only 4 for equal stripes.</p></details>
+<details><summary>How many rows do I need?</summary><p>Measure a swatch in your chosen stitch. If 10 cm takes 12 rows, a 100 cm blanket takes about 120 rows before borders. Use the <a href="../gauge-calculator/">gauge calculator</a> to work out your size. The preview shows color placement, not finished dimensions or yarn quantities.</p></details>
+<details><summary>How do I save or print the pattern?</summary><p>The link button copies the exact design, including yarn names. Anyone with the link can see them. The printer button prints the complete row guide with checkboxes. Choose Save as PDF in your print dialog where available. Your last pattern is saved in this browser when local storage is available.</p></details>
+</section>
+<footer>Rowtap <a href="../">Support</a><a href="../privacy.html">Privacy</a></footer>
+</main>
+<dialog id="dialog"><form method="dialog"><button class="close" aria-label="Close"><i data-icon="x"></i></button></form><h2 id="modalTitle"></h2><div id="content"></div></dialog>
+<div id="notice" role="status"></div>
+<section id="paper"></section>
+</body></html>
