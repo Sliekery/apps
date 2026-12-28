@@ -52,6 +52,8 @@ tr.total td { font-weight:700; color:var(--ink); border-top:2px solid var(--ink)
 @media (prefers-color-scheme: dark) { .btn { color:#0d1220 } }
 @media (max-width:540px) { .app { flex-direction:column } .app img { width:130px } }
 footer { margin-top:48px; font-size:15px; color:var(--muted) }
+main {overflow-wrap:anywhere} .calc label,.app div {min-width:0;max-width:100%} .calc input,.calc select {min-width:0;max-width:100%}
+@media(max-width:600px){table{display:block;overflow-x:auto}td,th{overflow-wrap:normal}.btn{white-space:normal}}
 </style>
 <!-- finish --><meta name="apple-itunes-app" content="app-id=6848800097"><meta property="og:image" content="https://sliekery.github.io/apps/jourscomptes/og-fr.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!-- /finish --></head>
 <body><main>
@@ -115,6 +117,7 @@ footer { margin-top:48px; font-size:15px; color:var(--muted) }
   <div class="row"><label class="check"><input id="am" type="checkbox"> Alsace-Moselle (Vendredi saint et 26 décembre)</label></div>
   <div class="result" aria-live="polite"><strong id="out">11</strong> <span id="outl">jours de repos</span></div>
   <p class="small muted" id="detail" style="margin:4px 0 0"></p>
+  <p>Gardez le compte des jours déjà pris et de ceux qui restent à poser.</p><a class="btn" href="https://apps.apple.com/fr/app/id6848800097?ct=forfait2027&amp;mt=8">Suivre mes jours sur iPhone</a>
 </div>
 
 <!-- mois --><h2>Jours ouvrés 2027 par mois</h2><table><tr><th>Mois</th><th class="n">Jours ouvrés</th><th>Fériés en semaine</th></tr><tr><td>Janvier</td><td class="n">20</td><td>1er janvier (Jour de l'an)</td></tr><tr><td>Février</td><td class="n">20</td><td>–</td></tr><tr><td>Mars</td><td class="n">22</td><td>29 mars (Lundi de Pâques)</td></tr><tr><td>Avril</td><td class="n">22</td><td>–</td></tr><tr><td>Mai</td><td class="n">19</td><td>6 mai (Ascension), 17 mai (Lundi de Pentecôte)</td></tr><tr><td>Juin</td><td class="n">22</td><td>–</td></tr><tr><td>Juillet</td><td class="n">21</td><td>14 juillet (Fête nationale)</td></tr><tr><td>Août</td><td class="n">22</td><td>–</td></tr><tr><td>Septembre</td><td class="n">22</td><td>–</td></tr><tr><td>Octobre</td><td class="n">21</td><td>–</td></tr><tr><td>Novembre</td><td class="n">20</td><td>1er novembre (Toussaint), 11 novembre (Armistice)</td></tr><tr><td>Décembre</td><td class="n">23</td><td>–</td></tr><tr class="total"><td>2027</td><td class="n">254</td><td>7 jours</td></tr></table><p><strong>Gratuit :</strong> <a href="../suivi-forfait-jours-excel-2027/">le tableau Excel 2027 pour suivre votre forfait jours</a>, et <a href="../ponts-2027-forfait-jours/">les ponts 2027, où poser vos jours de repos</a>.</p><!-- /mois -->

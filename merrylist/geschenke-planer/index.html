@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geschenke planen zum Geburtstag – kostenlose Geschenkeliste mit Budget | Merrylist</title>
+<meta name="description" content="Plane Geburtstagsgeschenke mit einer druckbaren Liste. Trage Ideen und Preise ein und sieh sofort, wie viel von deinem Budget übrig ist.">
+<link rel="canonical" href="https://sliekery.github.io/apps/merrylist/geschenke-planer/">
+<meta name="apple-itunes-app" content="app-id=6826619796">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:820px;padding:24px clamp(16px,5vw,46px) 60px;background:#fffbf1;color:#123e2d;font:17px/1.5 system-ui}h1,h2,.logo,output{font:bold 2em/1.08 Georgia,serif;letter-spacing:-.03em}a{color:inherit}nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{border-bottom:1px solid;padding-bottom:18px}.logo{text-decoration:none;font-size:26px}header{display:flex;align-items:center;margin-top:30px}h1{font-size:clamp(34px,6vw,58px);margin:0}header img{width:26%;transform:rotate(7deg)}main{background:#ffedc9;padding:clamp(12px,4vw,27px);border-radius:8px;box-shadow:0 4px #f4c38b;margin:22px 0}label{font-weight:600}input,button,.cta{font:inherit;border:0;border-radius:6px;padding:10px;max-width:100%;min-width:0}input{background:#fffaf0;color:inherit;border-bottom:1px solid #bf9665}#budget,.price{width:6em}button,.cta{background:#10452f;color:white;cursor:pointer;font-weight:600;text-decoration:none;display:inline-block}button.alt{background:transparent;color:#10452f;text-decoration:underline}#items>div{display:grid;grid-template-columns:1fr minmax(68px,22%) 42px;gap:5px;margin:9px 0}.price{width:100%}#items button{background:transparent;color:#7a2c19;font-size:22px;padding:0}output{font-size:1.55em}output.over{color:#922800}.note,footer{font-size:.87em}footer{margin-top:42px;border-top:1px solid;padding-top:16px}h2{font-size:1.65em;margin:34px 0 0}.cta{padding:14px 18px}@media print{body{padding:0}nav,footer,button,header img,section,.note{display:none!important}input{border:0}main{box-shadow:none}}
+</style></head>
+<body><nav><a class="logo" href="../">Merrylist</a><a href="https://apps.apple.com/de/app/id6826619796?ct=geburtstag-de&amp;mt=8">Fürs iPhone ↗</a></nav>
+<header><h1>Geschenke für den Geburtstag planen</h1><img src="torte.png" alt=""></header>
+<p>Eine Idee für den nächsten Geburtstag? Trag sie gleich mit dem Preis ein. Die Liste rechnet mit.</p>
+<main><div class="line"><label>Budget in € <input id="budget" inputmode="decimal" value="60" maxlength="10"></label><output id="balance" aria-live="polite"></output></div>
+<div id="items"></div><div class="line"><button id="add">+ Idee hinzufügen</button><button class="alt" id="print">Drucken</button></div></main>
+<p class="note">Die Liste bleibt nur in diesem Tab. Drucke sie vor dem Schließen aus oder speichere sie im Druckmenü als PDF. Es gibt keine automatische Übertragung in die App.</p>
+<section><h2>Was hat Lea letztes Jahr bekommen?</h2><p>Letztes Jahr war es ein Keramikkurs. Diesmal wünscht sie sich eine Töpferschürze für 35 € und Ton für 12 €. Von 60 € bleiben 13 € für die Geburtstagskarte und Blumen.</p>
+<h2>Ideen bis zum Geburtstag behalten</h2><p>In Merrylist auf dem iPhone kannst du Ideen mit einem Link direkt bei Lea ablegen, frühere Geschenke nachsehen und dich an ihren Geburtstag erinnern lassen. Eine Liste und bis zu zehn Personen sind kostenlos. Für mehr Listen, Widgets und die Sperre gibt es einen einmaligen Kauf.</p>
+<a class="cta" href="https://apps.apple.com/de/app/id6826619796?ct=geburtstag-de&amp;mt=8">Merrylist im App Store ansehen</a></section>
+<footer><a href="../secret-santa/de/">Wichteln auslosen</a><a href="../privacy.html">Datenschutz</a><a href="../">Support</a></footer>
+<script>
+const $=s=>document.querySelector(s), items=$('#items'),money=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
+function cents(v){v=v.trim();return !v?0:/^\d{1,7}([.,]\d{0,2})?$/.test(v)?Math.round(Number(v.replace(',','.'))*100):NaN}
+function calc(){let rest=cents($('#budget').value);for(let p of items.querySelectorAll('.price'))rest-=cents(p.value);let o=$('#balance');o.classList.toggle('over',rest<0);o.value=isNaN(rest)?'Bitte Preise prüfen':money.format(Math.abs(rest)/100)+(rest<0?' über Budget':' übrig')}
+function add(){let row=document.createElement('div');row.innerHTML='<input aria-label="Geschenkidee" placeholder="Geschenkidee"><input class="price" aria-label="Preis in Euro" inputmode="decimal" maxlength="10" placeholder="0,00"><button aria-label="Idee entfernen">×</button>';row.lastChild.onclick=()=>{row.remove();calc()};items.append(row);return row.firstChild}
+add();add();calc();$('main').oninput=calc;$('#add').onclick=()=>add().focus();$('#print').onclick=()=>window.print()
+</script></body></html>
